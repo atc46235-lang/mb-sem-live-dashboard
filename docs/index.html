@@ -4,51 +4,49 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Live Performance Dashboard</title>
+  <title>Executive Digital Performance Portal</title>
   <style>
     :root {
-      --bg: #f1f5f9;
+      --bg: #f4f6fa;
       --card: #ffffff;
-      --border: #e2e8f0;
+      --border: #e5e9f2;
       --fg: #0f172a;
       --muted: #64748b;
       --subtle: #f8fafc;
-      --navy: #0f2744;
+      --brand: #8b0e7b;
       --primary: #1d63dc;
       --primary-soft: rgba(29, 99, 220, 0.08);
       --primary-fg: #ffffff;
       --teal: #0d9488;
-      --teal-soft: rgba(13, 148, 136, 0.1);
-      --indigo: #4f46e5;
-      --indigo-soft: rgba(79, 70, 229, 0.1);
+      --teal-soft: rgba(13, 148, 136, 0.10);
+      --sky: #0284c7;
+      --indigo: #4338ca;
       --success: #15803d;
-      --success-soft: rgba(21, 128, 61, 0.1);
+      --success-soft: rgba(21, 128, 61, 0.10);
       --warning: #b45309;
       --warning-soft: rgba(180, 83, 9, 0.12);
       --error: #dc2626;
-      --error-soft: rgba(220, 38, 38, 0.12);
+      --error-soft: rgba(220, 38, 38, 0.11);
       --bar: #2563eb;
       --line: #0d9488;
-      --dev1: #1d63dc;
-      --dev2: #0d9488;
-      --dev3: #94a3b8;
-      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 4px 14px rgba(15, 23, 42, 0.03);
+      --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.09);
     }
     html.dark {
-      --bg: #0b1220;
-      --card: #111c2e;
+      --bg: #0b1120;
+      --card: #111b2e;
       --border: #1e293b;
       --fg: #f1f5f9;
       --muted: #94a3b8;
       --subtle: #162236;
-      --navy: #e2e8f0;
+      --brand: #38bdf8;
       --primary: #3b82f6;
-      --primary-soft: rgba(59, 130, 246, 0.15);
+      --primary-soft: rgba(59, 130, 246, 0.16);
       --primary-fg: #ffffff;
       --teal: #14b8a6;
       --teal-soft: rgba(20, 184, 166, 0.16);
-      --indigo: #818cf8;
-      --indigo-soft: rgba(129, 140, 248, 0.16);
+      --sky: #38bdf8;
+      --indigo: #60a5fa;
       --success: #4ade80;
       --success-soft: rgba(74, 222, 128, 0.14);
       --warning: #fbbf24;
@@ -57,66 +55,94 @@
       --error-soft: rgba(248, 113, 113, 0.16);
       --bar: #3b82f6;
       --line: #2dd4bf;
-      --dev1: #3b82f6;
-      --dev2: #2dd4bf;
-      --dev3: #64748b;
       --shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 14px 36px rgba(0, 0, 0, 0.45);
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang HK", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, "PingFang HK", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
       background: var(--bg);
       color: var(--fg);
       font-size: 14px;
-      line-height: 1.45;
+      line-height: 1.5;
       -webkit-font-smoothing: antialiased;
     }
-    .wrap { max-width: 1280px; margin: 0 auto; padding: 20px 16px 36px; display: flex; flex-direction: column; gap: 16px; }
+    .wrap { max-width: 1300px; margin: 0 auto; padding: 22px 18px 40px; display: flex; flex-direction: column; gap: 18px; }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 14px;
       box-shadow: var(--shadow);
-      padding: 18px 20px;
+      padding: 20px 22px;
       min-width: 0;
     }
-    .header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
-    .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
-    .badge {
-      display: inline-flex; align-items: center; gap: 6px;
-      font-size: 11.5px; font-weight: 600; padding: 3px 10px; border-radius: 999px;
-      border: 1px solid var(--border); color: var(--muted); background: var(--subtle);
+
+    /* Executive Brand Header */
+    .exec-header {
+      position: relative;
+      overflow: hidden;
+      padding: 18px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
     }
-    .badge-ads { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); }
-    .badge-ga4 { background: var(--teal-soft); color: var(--teal); border-color: var(--teal); }
-    .badge-seo { background: var(--indigo-soft); color: var(--indigo); border-color: var(--indigo); }
-    .badge-gtm { background: var(--success-soft); color: var(--success); border-color: var(--success); }
-    .dot { width: 6.5px; height: 6.5px; border-radius: 50%; background: currentColor; display: inline-block; }
-    h1 { margin: 0; font-size: 21px; font-weight: 700; letter-spacing: -0.02em; color: var(--fg); }
-    h2 { margin: 0; font-size: 14.5px; font-weight: 700; color: var(--fg); }
+    .exec-header::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3.5px;
+      background: linear-gradient(90deg, var(--brand) 0%, var(--primary) 55%, var(--teal) 100%);
+    }
+    .brand-block { display: flex; align-items: center; gap: 16px; min-width: 0; }
+    .logo-frame {
+      background: #ffffff;
+      border: 1px solid #e5e9f2;
+      border-radius: 10px;
+      padding: 6px 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+    }
+    .logo-frame img { height: 46px; width: auto; display: block; object-fit: contain; }
+    .brand-divider { width: 1px; height: 42px; background: var(--border); flex-shrink: 0; }
+    @media (max-width: 640px) { .brand-divider { display: none; } .brand-block { flex-wrap: wrap; gap: 10px; } }
+    h1 { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -0.025em; color: var(--fg); line-height: 1.25; }
+    h2 { margin: 0; font-size: 15px; font-weight: 700; letter-spacing: -0.015em; color: var(--fg); }
     h3 { margin: 0; font-size: 14px; font-weight: 700; color: var(--fg); }
-    .sub { margin: 4px 0 0; font-size: 12.5px; color: var(--muted); }
+    .meta-line { margin: 4px 0 0; font-size: 12.5px; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .prep-tag {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-weight: 600; color: var(--fg); background: var(--subtle);
+      border: 1px solid var(--border); border-radius: 6px; padding: 1px 8px; font-size: 12px;
+    }
+    .sub { margin: 3px 0 0; font-size: 12.5px; color: var(--muted); }
     .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
     .num { font-variant-numeric: tabular-nums; }
+
     .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-    .tabs { display: flex; gap: 6px; overflow-x: auto; max-width: 100%; padding-bottom: 2px; }
+    .tabs { display: flex; gap: 5px; overflow-x: auto; max-width: 100%; }
     .btn {
       font-size: 12.5px; font-weight: 600; padding: 7px 12px; border-radius: 8px;
       border: 1px solid var(--border); background: var(--card); color: var(--fg);
       cursor: pointer; white-space: nowrap; transition: all 0.15s ease;
     }
-    .btn:hover { border-color: var(--primary); }
+    .btn:hover { border-color: var(--primary); color: var(--primary); }
     .btn.active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); }
     .btn-ghost { background: var(--subtle); color: var(--muted); }
+    .btn-ghost:hover { color: var(--fg); border-color: var(--border); }
 
-    /* Module Navigation Bar */
+    /* Navigation Bar */
     .nav-bar {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
-      background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 7px 10px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 6px 10px;
       box-shadow: var(--shadow);
     }
-    .nav-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .nav-tabs { display: flex; flex-wrap: wrap; gap: 5px; }
     .nav-tab {
       display: inline-flex; align-items: center; gap: 7px;
       font-size: 13px; font-weight: 600; padding: 8px 14px; border-radius: 8px;
@@ -124,87 +150,160 @@
       cursor: pointer; transition: all 0.15s ease;
     }
     .nav-tab:hover { color: var(--fg); background: var(--subtle); }
-    .nav-tab.active { background: var(--primary-soft); color: var(--primary); border-color: rgba(29,99,220,0.22); }
-    .nav-pill { font-size: 10.5px; padding: 1px 6px; border-radius: 999px; background: var(--subtle); border: 1px solid var(--border); color: var(--muted); }
-    .nav-tab.active .nav-pill { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); }
-    .tab-pane { display: none; flex-direction: column; gap: 16px; }
+    .nav-tab.active { background: var(--primary); color: var(--primary-fg); }
+    .nav-status { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 10px; padding-right: 6px; }
+    .tab-pane { display: none; flex-direction: column; gap: 18px; }
     .tab-pane.active { display: flex; }
 
-    .pacing-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; font-size: 12.5px; }
-    .pacing-track { width: 100%; height: 10px; border-radius: 999px; background: var(--border); position: relative; overflow: hidden; margin: 10px 0 8px; }
-    .pacing-fill { height: 100%; border-radius: 999px; background: var(--primary); transition: width 0.35s ease; }
-    .pacing-mark { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--fg); opacity: 0.7; }
-    .pacing-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--muted); }
+    /* Executive Key Takeaways Strip */
+    .insights-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    @media (max-width: 960px) { .insights-grid { grid-template-columns: 1fr; } }
+    .insight-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      gap: 13px;
+      align-items: flex-start;
+    }
+    .insight-num {
+      font-size: 12px; font-weight: 800; letter-spacing: 0.04em;
+      width: 28px; height: 28px; border-radius: 8px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .in-1 { background: var(--primary-soft); color: var(--primary); }
+    .in-2 { background: var(--success-soft); color: var(--success); }
+    .in-3 { background: var(--teal-soft); color: var(--teal); }
+    .insight-kicker { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .insight-title { font-size: 14px; font-weight: 700; color: var(--fg); margin: 2px 0 4px; line-height: 1.3; }
+    .insight-body { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
 
-    .kpi-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
-    .kpi-grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    /* Hero Executive Scorecards */
+    .hero-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    @media (max-width: 1060px) { .hero-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 560px) { .hero-grid { grid-template-columns: 1fr; } }
+    .hero-kpi {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 18px 20px; box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+    }
+    .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .hero-lbl { font-size: 12.5px; font-weight: 600; color: var(--muted); }
+    .hero-val { font-size: 29px; font-weight: 750; letter-spacing: -0.03em; color: var(--fg); line-height: 1.15; }
+    .hero-foot { font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-top: 8px; border-top: 1px solid var(--border); }
+    .mini-track { width: 100%; height: 6px; border-radius: 99px; background: var(--border); position: relative; overflow: hidden; margin-top: 2px; }
+    .mini-fill { height: 100%; border-radius: 99px; background: var(--primary); }
+    .mini-mark { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--fg); opacity: 0.7; }
+
+    /* Grid Layouts */
+    .grid-5-7 { display: grid; grid-template-columns: 5fr 7fr; gap: 18px; }
+    .grid-2-1 { display: grid; grid-template-columns: 2fr 1fr; gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .kpi-grid-6 { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+    .kpi-grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
     @media (max-width: 1120px) {
-      .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .kpi-grid-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .kpi-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
-    @media (max-width: 640px) {
-      .kpi-grid, .kpi-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (max-width: 960px) {
+      .grid-5-7, .grid-2-1, .grid-2, .grid-3 { grid-template-columns: 1fr; }
     }
-    .kpi { padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; }
-    .kpi-lbl { font-size: 12px; font-weight: 600; color: var(--muted); }
-    .kpi-val { font-size: 23px; font-weight: 700; letter-spacing: -0.02em; color: var(--fg); }
-    .kpi-delta { font-size: 12px; }
-    .kpi-note { font-size: 12px; color: var(--muted); }
-
-    .grid-2-1 { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; }
-    .grid-5-7 { display: grid; grid-template-columns: 5fr 7fr; gap: 16px; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    @media (max-width: 980px) {
-      .grid-2-1, .grid-5-7, .grid-2 { grid-template-columns: 1fr; }
+    @media (max-width: 600px) {
+      .kpi-grid-6, .kpi-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
-    .sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 14px; }
     .legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; color: var(--muted); align-items: center; }
     .leg-item { display: inline-flex; align-items: center; gap: 6px; }
     .leg-sq { width: 10px; height: 10px; border-radius: 2px; background: var(--bar); display: inline-block; }
     .leg-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--line); display: inline-block; }
-    .chart-box { position: relative; width: 100%; }
-    canvas#dailyChart { width: 100%; height: 275px; display: block; }
-    .tooltip {
-      position: absolute; pointer-events: none; z-index: 25;
-      background: var(--card); border: 1px solid var(--border); border-radius: 8px;
-      padding: 8px 11px; box-shadow: 0 6px 18px rgba(0,0,0,0.16);
-      font-size: 12px; line-height: 1.5; display: none; min-width: 165px;
+
+    /* Visual Tapered Marketing Funnel */
+    .funnel-stage-list { display: flex; flex-direction: column; gap: 7px; margin-top: 6px; }
+    .f-step { display: flex; flex-direction: column; align-items: center; }
+    .f-bar-box { width: 100%; display: flex; justify-content: center; }
+    .f-trap {
+      height: 44px;
+      border-radius: 9px;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+      transition: transform 0.15s ease;
+    }
+    .f-trap:hover { transform: translateY(-1px); }
+    .f-trap-val { font-size: 15px; font-weight: 750; letter-spacing: -0.02em; }
+    .f-connector {
+      font-size: 11px; font-weight: 600; color: var(--muted);
+      display: flex; align-items: center; gap: 5px; margin: 2px 0;
     }
 
-    .dev-list { display: flex; flex-direction: column; gap: 16px; margin-top: 8px; }
-    .dev-row-top { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 5px; gap: 8px; }
-    .dev-bar-bg { width: 100%; height: 9px; border-radius: 999px; background: var(--border); overflow: hidden; }
-    .dev-bar-fill { height: 100%; border-radius: 999px; }
-    .dev-row-bot { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-top: 4px; }
+    /* SVG Donut Charts */
+    .donut-wrap { display: flex; align-items: center; gap: 18px; margin-top: 6px; }
+    @media (max-width: 440px) { .donut-wrap { flex-direction: column; } }
+    .donut-svg { width: 138px; height: 138px; flex-shrink: 0; }
+    .donut-leg { flex: 1; display: flex; flex-direction: column; gap: 9px; min-width: 0; width: 100%; }
+    .d-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12.5px; }
+    .d-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .d-swatch { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+    .d-name { font-weight: 600; color: var(--fg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .d-sub { font-size: 11px; color: var(--muted); }
+    .d-val { text-align: right; font-weight: 700; color: var(--fg); white-space: nowrap; }
 
+    /* Horizontal Visual Bar Charts */
+    .hbar-list { display: flex; flex-direction: column; gap: 12px; margin-top: 6px; }
+    .hbar-item { display: flex; flex-direction: column; gap: 5px; }
+    .hbar-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 12.5px; }
+    .hbar-lbl { font-weight: 600; color: var(--fg); display: flex; align-items: center; gap: 6px; }
+    .hbar-meta { font-size: 12px; color: var(--muted); white-space: nowrap; }
+    .hbar-track { width: 100%; height: 10px; border-radius: 99px; background: var(--subtle); border: 1px solid var(--border); overflow: hidden; }
+    .hbar-fill { height: 100%; border-radius: 99px; transition: width 0.35s ease; }
+
+    /* Canvas Chart */
+    .chart-box { position: relative; width: 100%; }
+    canvas.daily-canvas { width: 100%; height: 295px; display: block; }
+    .tooltip {
+      position: absolute; pointer-events: none; z-index: 25;
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 9px 12px; box-shadow: var(--shadow-lg);
+      font-size: 12px; line-height: 1.5; display: none; min-width: 170px;
+    }
+
+    /* Tables & Pills */
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
-    th { text-align: left; font-weight: 600; color: var(--muted); padding: 8px 8px; border-bottom: 1px solid var(--border); white-space: nowrap; }
-    td { padding: 9px 8px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    th { text-align: left; font-weight: 600; color: var(--muted); padding: 9px 8px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    td { padding: 10px 8px; border-bottom: 1px solid var(--border); white-space: nowrap; }
     tr:last-child td { border-bottom: none; }
     tr.row-client td { background: var(--primary-soft); }
     .r { text-align: right; }
     .c { text-align: center; }
-    .pill { display: inline-block; padding: 2px 7px; border-radius: 6px; font-size: 11px; font-weight: 600; background: var(--subtle); border: 1px solid var(--border); color: var(--muted); }
+    .pill { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 600; background: var(--subtle); border: 1px solid var(--border); color: var(--muted); }
     .pill-new { color: var(--primary); border-color: var(--primary); background: transparent; margin-left: 6px; }
     .pill-win { background: var(--success-soft); color: var(--success); border-color: var(--success); }
     .pill-client { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); margin-left: 6px; }
-    .pill-paused { background: var(--error-soft); color: var(--error); border-color: var(--error); font-size: 10px; padding: 1px 5px; }
+    .pill-paused { background: var(--error-soft); color: var(--error); border-color: var(--error); font-size: 10.5px; }
     .search {
       padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border);
-      background: var(--subtle); color: var(--fg); font-size: 12.5px; width: 185px; outline: none;
+      background: var(--subtle); color: var(--fg); font-size: 12.5px; width: 190px; outline: none;
     }
     .search:focus { border-color: var(--primary); }
     .note-box { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 12px; color: var(--muted); }
     .callout-banner {
-      padding: 12px 14px; border-radius: 10px; background: var(--primary-soft);
-      border: 1px solid rgba(29,99,220,0.2); font-size: 12.5px; color: var(--fg);
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 13px 16px; border-radius: 12px; background: var(--primary-soft);
+      border: 1px solid rgba(29,99,220,0.18); font-size: 13px; color: var(--fg);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
     }
 
     /* Heatmap */
-    .hm-wrap { overflow-x: auto; position: relative; }
+    .hm-wrap { overflow-x: auto; }
     .hm-grid { display: grid; grid-template-columns: 44px repeat(24, minmax(26px, 1fr)); gap: 3px; min-width: 720px; align-items: center; }
     .hm-hr { text-align: center; font-size: 10.5px; color: var(--muted); font-weight: 600; padding-bottom: 4px; }
     .hm-hr.paused { color: var(--error); }
@@ -212,7 +311,6 @@
     .hm-cell {
       height: 28px; border-radius: 5px; display: flex; align-items: center; justify-content: center;
       font-size: 10px; font-weight: 700; cursor: default; border: 1px solid transparent;
-      transition: transform 0.1s ease;
     }
     .hm-cell:hover { transform: scale(1.08); z-index: 5; border-color: var(--fg); }
     .hm-cell.paused-col { border: 1px dashed var(--error); opacity: 0.72; }
@@ -222,51 +320,50 @@
     .hm-c3 { background: rgba(180,83,9,0.20); color: var(--warning); }
     .hm-c4 { background: rgba(220,38,38,0.22); color: var(--error); }
 
-    /* Optimization Timeline */
-    .opt-list { display: flex; flex-direction: column; gap: 12px; }
-    .opt-item {
-      display: flex; gap: 12px; padding: 12px 14px; border-radius: 10px;
-      background: var(--subtle); border: 1px solid var(--border);
-    }
+    /* Optimization Log */
+    .opt-list { display: flex; flex-direction: column; gap: 10px; }
+    .opt-item { display: flex; gap: 14px; padding: 12px 14px; border-radius: 10px; background: var(--subtle); border: 1px solid var(--border); }
     .opt-date { min-width: 82px; font-size: 11.5px; font-weight: 700; color: var(--primary); }
     .opt-body { flex: 1; min-width: 0; }
     .opt-title { font-weight: 700; font-size: 13px; color: var(--fg); display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-bottom: 3px; }
     .opt-desc { font-size: 12.2px; color: var(--muted); }
 
-    /* Landing Page A/B Cards & Funnel */
-    .ab-card { border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; background: var(--card); display: flex; flex-direction: column; gap: 12px; }
-    .ab-card.winner { border-color: var(--success); box-shadow: 0 0 0 1px rgba(21,128,61,0.18), var(--shadow); }
+    /* A/B Page Cards */
+    .ab-card { border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; background: var(--card); box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 14px; }
+    .ab-card.winner { border-color: var(--success); }
     .ab-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    .ab-m { background: var(--subtle); border: 1px solid var(--border); border-radius: 8px; padding: 9px 10px; }
+    .ab-m { background: var(--subtle); border: 1px solid var(--border); border-radius: 9px; padding: 10px 11px; }
     .ab-m-lbl { font-size: 11px; color: var(--muted); font-weight: 600; }
     .ab-m-val { font-size: 16px; font-weight: 700; color: var(--fg); margin-top: 2px; }
 
-    .funnel-list { display: flex; flex-direction: column; gap: 12px; margin-top: 8px; }
-    .funnel-row { display: flex; flex-direction: column; gap: 5px; }
-    .funnel-top { display: flex; justify-content: space-between; font-size: 12.5px; }
-    .funnel-bg { width: 100%; height: 14px; border-radius: 7px; background: var(--border); overflow: hidden; }
-    .funnel-fill { height: 100%; border-radius: 7px; }
+    .kpi-mini { padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; }
+    .kpi-lbl { font-size: 12px; font-weight: 600; color: var(--muted); }
+    .kpi-val { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; color: var(--fg); }
+    .kpi-note { font-size: 11.5px; color: var(--muted); }
 
     .dr-bar-wrap { display: inline-flex; align-items: center; gap: 7px; }
     .dr-bar { width: 54px; height: 7px; border-radius: 99px; background: var(--border); overflow: hidden; display: inline-block; }
-    .dr-fill { height: 100%; border-radius: 99px; background: var(--indigo); }
+    .dr-fill { height: 100%; border-radius: 99px; background: var(--primary); }
 
-    footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--muted); padding: 2px 4px; }
-    .loading { text-align: center; padding: 60px 20px; color: var(--muted); font-size: 14px; }
+    footer {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+      font-size: 12px; color: var(--muted); padding: 10px 4px 2px; border-top: 1px solid var(--border);
+    }
+    .loading { text-align: center; padding: 64px 20px; color: var(--muted); font-size: 14px; }
 
-    /* Passcode Lock Screen */
+    /* Passcode Lock Screen (Zero Client Leakage Before Unlock) */
     .gate-wrap { min-height: calc(100vh - 48px); display: flex; align-items: center; justify-content: center; padding: 20px 12px; }
     .gate-card {
-      width: 100%; max-width: 400px; background: var(--card); border: 1px solid var(--border);
-      border-radius: 16px; box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08); padding: 28px 26px 24px;
+      width: 100%; max-width: 410px; background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; box-shadow: var(--shadow-lg); padding: 30px 28px 24px;
     }
-    .gate-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+    .gate-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
     .gate-icon {
-      width: 42px; height: 42px; border-radius: 11px; background: var(--primary-soft); color: var(--primary);
+      width: 44px; height: 44px; border-radius: 12px; background: var(--primary-soft); color: var(--primary);
       display: inline-flex; align-items: center; justify-content: center;
     }
     .gate-title { margin: 0 0 4px; font-size: 19px; font-weight: 700; letter-spacing: -0.02em; color: var(--fg); }
-    .gate-sub { margin: 0 0 20px; font-size: 13px; color: var(--muted); }
+    .gate-sub { margin: 0 0 22px; font-size: 13px; color: var(--muted); }
     .gate-field { position: relative; margin-bottom: 12px; }
     .gate-input {
       width: 100%; padding: 11px 58px 11px 13px; border-radius: 10px;
@@ -302,13 +399,13 @@
     @media print {
       .controls, .search, .nav-bar { display: none !important; }
       body { background: #fff; }
-      .card { box-shadow: none; break-inside: avoid; }
+      .card, .hero-kpi, .insight-card, .ab-card { box-shadow: none; break-inside: avoid; }
     }
   </style>
 </head>
 <body>
   <div id="app" class="wrap">
-    <div class="loading">Loading encrypted dashboard...</div>
+    <div class="loading">Loading encrypted executive dashboard...</div>
   </div>
 
   <script>
@@ -317,7 +414,7 @@
     let ENC_PAYLOAD = null;
     let DATA = null;
     let currentPeriod = "mtd";
-    let currentTab = "sem";
+    let currentTab = "exec";
     let kwQuery = "";
     let chartMeta = [];
     let resizeBound = false;
@@ -329,17 +426,15 @@
     function toggleTheme() {
       const isDark = document.documentElement.classList.toggle("dark");
       localStorage.setItem(THEME_KEY, isDark ? "dark" : "light");
-      if (DATA && currentTab === "sem") drawChart();
+      if (DATA && currentTab === "exec") drawDailyChart("execChart", "execChartSub");
     }
 
     function fmtHKD(n, dec = 0) {
       return "HK$" + Number(n || 0).toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec });
     }
-
     function fmtUSD(n, dec = 0) {
       return "US$" + Number(n || 0).toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec });
     }
-
     function fmtDur(sec) {
       const s = Math.round(Number(sec || 0));
       const m = Math.floor(s / 60);
@@ -360,26 +455,54 @@
       return `<strong class="num" style="color:${col}">${txt}</strong> <span style="color:var(--muted)">${lbl}</span>`;
     }
 
+    /* Reusable Crisp SVG Donut Chart Builder */
+    function buildDonutSVG(segments, centerTop, centerSub) {
+      const total = segments.reduce((s, x) => s + Math.max(0, x.value), 0) || 1;
+      const r = 50;
+      const circ = 2 * Math.PI * r;
+      let offset = 0;
+      const arcs = segments.map(seg => {
+        const frac = Math.max(0, seg.value) / total;
+        const len = frac * circ;
+        const gap = segments.length > 1 && len > 4 ? 2.5 : 0;
+        const dash = `${Math.max(0, len - gap).toFixed(2)} ${(circ - Math.max(0, len - gap)).toFixed(2)}`;
+        const el = `<circle cx="70" cy="70" r="${r}" fill="none" stroke="${seg.color}" stroke-width="18" stroke-dasharray="${dash}" stroke-dashoffset="${(-offset).toFixed(2)}" transform="rotate(-90 70 70)"></circle>`;
+        offset += len;
+        return el;
+      }).join("");
+
+      return `
+        <svg class="donut-svg" viewBox="0 0 140 140" role="img" aria-label="${centerTop}">
+          <circle cx="70" cy="70" r="${r}" fill="none" stroke="var(--border)" stroke-width="18"></circle>
+          ${arcs}
+          <text x="70" y="66" text-anchor="middle" fill="var(--fg)" font-size="16" font-weight="750" class="num">${centerTop}</text>
+          <text x="70" y="83" text-anchor="middle" fill="var(--muted)" font-size="10.5" font-weight="600">${centerSub}</text>
+        </svg>
+      `;
+    }
+
     function buildShell() {
       const periodKeys = Object.keys(DATA.periods);
       const hasGA4 = Boolean(DATA.periods.mtd && DATA.periods.mtd.ga4);
       const hasSEO = Boolean(DATA.seo && DATA.seo.competitors && DATA.seo.competitors.length);
+      const preparedBy = DATA.prepared_by || "Anson Tung";
+      const logoHtml = DATA.client_logo
+        ? `<div class="logo-frame"><img src="${DATA.client_logo}" alt="MB Multibyte Info" /></div><div class="brand-divider"></div>`
+        : "";
 
       document.getElementById("app").innerHTML = `
-        <header class="card header">
-          <div>
-            <div class="badges">
-              <span class="badge badge-ads"><span class="dot"></span>Google Ads · Hourly</span>
-              ${hasGA4 ? `<span class="badge badge-ga4"><span class="dot"></span>GA4 · Hourly</span>` : ""}
-              ${hasSEO ? `<span class="badge badge-seo"><span class="dot"></span>Ahrefs HK · Synced</span>` : ""}
-              <span class="badge badge-gtm"><span class="dot"></span>GTM v17 · Clean</span>
+        <header class="card exec-header">
+          <div class="brand-block">
+            ${logoHtml}
+            <div>
+              <h1>HK$48 Mobile Plan — Executive Growth Report</h1>
+              <div class="meta-line">
+                <span class="prep-tag">Prepared by ${preparedBy}</span>
+                <span>Updated <strong style="color:var(--fg);">${DATA.updated_at}</strong></span>
+                <span class="mono">Ads ${DATA.account_id}</span>
+                ${DATA.ga4_property_id ? `<span class="mono">GA4 ${DATA.ga4_property_id}</span>` : ""}
+              </div>
             </div>
-            <h1>HK$48 Mobile Plan — Live Digital Performance</h1>
-            <p class="sub">
-              Ads <span class="mono" style="color:var(--fg);font-weight:600;">${DATA.account_id}</span>
-              ${DATA.ga4_property_id ? ` · GA4 <span class="mono" style="color:var(--fg);font-weight:600;">${DATA.ga4_property_id}</span>` : ""}
-              · Updated: <strong style="color:var(--fg);">${DATA.updated_at}</strong>
-            </p>
           </div>
           <div class="controls">
             <div class="tabs" id="periodTabs">
@@ -393,53 +516,64 @@
 
         <nav class="nav-bar">
           <div class="nav-tabs" id="moduleTabs">
-            <button class="nav-tab active" data-tab="sem">Google SEM <span class="nav-pill">Ads API v26</span></button>
-            ${hasGA4 ? `<button class="nav-tab" data-tab="ga4">GA4 &amp; Landing Pages <span class="nav-pill">A/B Funnel</span></button>` : ""}
-            ${hasSEO ? `<button class="nav-tab" data-tab="seo">SEO &amp; Competitors <span class="nav-pill">Ahrefs HK</span></button>` : ""}
+            <button class="nav-tab active" data-tab="exec">Executive Summary</button>
+            <button class="nav-tab" data-tab="sem">SEM Deep Dive</button>
+            ${hasGA4 ? `<button class="nav-tab" data-tab="ga4">GA4 &amp; Page A/B</button>` : ""}
+            ${hasSEO ? `<button class="nav-tab" data-tab="seo">SEO &amp; Competitors</button>` : ""}
           </div>
-          <span class="sub" style="margin:0;padding-right:6px;">AES-256-GCM Protected · Live Client View</span>
+          <div class="nav-status">
+            <span>Auto-Synced Hourly</span>
+            <span>·</span>
+            <span>GTM v17 Verified</span>
+          </div>
         </nav>
 
-        <!-- TAB 1: GOOGLE SEM -->
-        <div id="pane-sem" class="tab-pane active">
-          <section class="card" id="pacingSec"></section>
-          <section class="kpi-grid" id="kpiGrid"></section>
+        <!-- TAB 1: EXECUTIVE SUMMARY (BOARDROOM VISUAL STORYBOARD) -->
+        <div id="pane-exec" class="tab-pane active">
+          <section class="insights-grid" id="execInsights"></section>
+          <section class="hero-grid" id="execHero"></section>
 
-          <section class="grid-2-1">
+          <section class="grid-5-7">
+            <div class="card" id="execFunnelCard"></div>
             <div class="card">
               <div class="sec-head">
                 <div>
-                  <h2>Daily Spend vs. Conversions</h2>
-                  <p class="sub" id="chartSub"></p>
+                  <h2>Daily Ad Investment vs. Lead Output</h2>
+                  <p class="sub" id="execChartSub"></p>
                 </div>
                 <div class="legend">
                   <span class="leg-item"><span class="leg-sq"></span>Spend (HKD)</span>
-                  <span class="leg-item"><span class="leg-dot"></span>Leads (Conv.)</span>
+                  <span class="leg-item"><span class="leg-dot"></span>Leads</span>
                   <span class="leg-item"><span style="width:10px;border-top:2px dashed var(--warning);display:inline-block;"></span>Optimization</span>
                 </div>
               </div>
               <div class="chart-box">
-                <canvas id="dailyChart"></canvas>
-                <div id="chartTip" class="tooltip"></div>
-              </div>
-            </div>
-            <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
-              <div>
-                <h2>Device Performance Split</h2>
-                <p class="sub">Spend share, CVR &amp; CPA by device</p>
-                <div class="dev-list" id="devList"></div>
-              </div>
-              <div class="note-box">
-                <strong style="color:var(--fg);">Tracking Integrity:</strong> Google Ads set to <span class="mono">ONE_PER_CLICK</span>; GTM <span class="mono">v17</span> locked to <span class="mono">hkNumber-</span> pages &amp; <span class="mono">Once per page</span>.
+                <canvas id="execChart" class="daily-canvas"></canvas>
+                <div id="execTip" class="tooltip"></div>
               </div>
             </div>
           </section>
 
+          <section class="grid-3">
+            <div class="card" id="donutAB"></div>
+            <div class="card" id="donutDevice"></div>
+            <div class="card" id="donutChannel"></div>
+          </section>
+
+          <section class="grid-2">
+            <div class="card" id="barKeywords"></div>
+            <div class="card" id="barCompetitors"></div>
+          </section>
+        </div>
+
+        <!-- TAB 2: SEM DEEP DIVE -->
+        <div id="pane-sem" class="tab-pane">
+          <section class="kpi-grid-6" id="semKpiGrid"></section>
           <section class="grid-5-7">
             <div class="card">
               <div class="sec-head">
                 <div>
-                  <h2>Ad Group Breakdown</h2>
+                  <h2>Ad Group Structure</h2>
                   <p class="sub">4-group intent architecture</p>
                 </div>
               </div>
@@ -490,17 +624,14 @@
           <section class="card" id="optCard"></section>
         </div>
 
-        <!-- TAB 2: GA4 & LANDING PAGES -->
+        <!-- TAB 3: GA4 & PAGE A/B -->
         <div id="pane-ga4" class="tab-pane">
           <div class="callout-banner" id="abBanner"></div>
           <section class="grid-2" id="abCards"></section>
-          <section class="grid-5-7">
-            <div class="card" id="funnelCard"></div>
-            <div class="card" id="channelCard"></div>
-          </section>
+          <section class="card" id="channelCard"></section>
         </div>
 
-        <!-- TAB 3: SEO & COMPETITORS -->
+        <!-- TAB 4: SEO & COMPETITORS -->
         <div id="pane-seo" class="tab-pane">
           <section class="kpi-grid-4" id="seoKpis"></section>
           <section class="card" id="seoCompCard"></section>
@@ -508,8 +639,8 @@
         </div>
 
         <footer>
-          <span>Sources: Google Ads API v26 (${DATA.account_id}) · GA4 Data API (${DATA.ga4_property_id || "—"}) · Ahrefs HK</span>
-          <span>Auto-updated hourly via encrypted GitHub Actions</span>
+          <span><strong style="color:var(--fg);">MB 博元訊息 (Multibyte Info)</strong> · Prepared &amp; Managed by <strong style="color:var(--fg);">${preparedBy}</strong></span>
+          <span>Live Sources: Google Ads API v26 · GA4 Data API · Ahrefs HK · Encrypted Hourly Sync</span>
         </footer>
       `;
 
@@ -525,7 +656,7 @@
           currentTab = btn.dataset.tab;
           document.querySelectorAll("#moduleTabs .nav-tab").forEach(b => b.classList.toggle("active", b.dataset.tab === currentTab));
           document.querySelectorAll(".tab-pane").forEach(p => p.classList.toggle("active", p.id === "pane-" + currentTab));
-          if (currentTab === "sem") requestAnimationFrame(drawChart);
+          if (currentTab === "exec") requestAnimationFrame(() => drawDailyChart("execChart", "execChartSub"));
         });
       });
 
@@ -536,8 +667,8 @@
       document.getElementById("themeBtn").addEventListener("click", toggleTheme);
       document.getElementById("lockBtn").addEventListener("click", lockDashboard);
 
-      const canvasEl = document.getElementById("dailyChart");
-      const tipEl = document.getElementById("chartTip");
+      const canvasEl = document.getElementById("execChart");
+      const tipEl = document.getElementById("execTip");
       canvasEl.addEventListener("mousemove", e => {
         const rect = canvasEl.getBoundingClientRect();
         const mx = e.clientX - rect.left;
@@ -560,39 +691,367 @@
       canvasEl.addEventListener("mouseleave", () => { tipEl.style.display = "none"; });
     }
 
-    function renderPacing() {
-      const p = DATA.periods[currentPeriod];
-      const target = DATA.daily_budget * p.days_in_month;
-      const pctSpend = Math.min(100, target ? (p.summary.cost / target * 100) : 0);
-      const pctTime = p.days_in_month ? (p.days_elapsed / p.days_in_month * 100) : 100;
-      const avg = p.days_elapsed ? (p.summary.cost / p.days_elapsed) : 0;
-      const proj = avg * p.days_in_month;
-      const diff = pctSpend - pctTime;
-      const status = Math.abs(diff) <= 5
-        ? `<span class="pill" style="color:var(--success);border-color:var(--success);">On Track</span>`
-        : (diff < -5
-          ? `<span class="pill" style="color:var(--warning);border-color:var(--warning);">Under-Pacing</span>`
-          : `<span class="pill" style="color:var(--error);border-color:var(--error);">Over-Pacing</span>`);
+    /* ================= EXECUTIVE SUMMARY RENDERERS ================= */
 
-      document.getElementById("pacingSec").innerHTML = `
-        <div class="pacing-top">
-          <div style="font-weight:700;display:flex;align-items:center;gap:8px;">Budget Pacing ${status}</div>
-          <div class="mono num" style="color:var(--muted);">${fmtHKD(p.summary.cost, 0)} / ${fmtHKD(target, 0)} (${pctSpend.toFixed(1)}%)</div>
+    function renderExecInsights() {
+      const p = DATA.periods[currentPeriod];
+      const s = p.summary;
+      const b = DATA.baselines[currentPeriod];
+      const projLeads = Math.round((s.conversions / Math.max(1, p.days_elapsed)) * p.days_in_month);
+      const cpaDiffStr = b && b.cpa ? `${((s.cpa - b.cpa) / b.cpa * 100) <= 0 ? "" : "+"}${((s.cpa - b.cpa) / b.cpa * 100).toFixed(1)}% ${DATA.compare_labels[currentPeriod]}` : p.label;
+
+      const pA = (p.ads_pages || []).find(x => x.variant === "Page A");
+      const pB = (p.ads_pages || []).find(x => x.variant === "Page B");
+      let insight2Title = "Landing Page Conversion Efficiency";
+      let insight2Body = `Average conversion rate stands at ${s.cvr.toFixed(2)}% across ${s.clicks.toLocaleString()} targeted search clicks.`;
+      if (pA && pB && pA.cpa > 0 && pB.cpa > 0) {
+        const win = pA.cpa <= pB.cpa ? pA : pB;
+        const lose = pA.cpa <= pB.cpa ? pB : pA;
+        const save = ((lose.cpa - win.cpa) / lose.cpa * 100).toFixed(0);
+        insight2Title = `${win.variant} Cuts Lead Cost by ${save}%`;
+        insight2Body = `${win.variant} delivers leads at ${fmtHKD(win.cpa, 2)} CPA vs ${fmtHKD(lose.cpa, 2)} on ${lose.variant}. Shifting traffic toward ${win.variant} maximizes ROI on the same budget.`;
+      }
+
+      const seo = DATA.seo;
+      let insight3Title = "Tracking & Schedule Optimized";
+      let insight3Body = "GTM v17 removed 43% cross-page event noise; worst-CPA hours (05:00 & 12:00 HKT) are now paused.";
+      if (seo && seo.competitors) {
+        const mb = seo.competitors.find(c => c.domain === "multi-byte.com");
+        const rivalsVal = seo.competitors.filter(c => !c.is_client).reduce((sum, x) => sum + x.org_cost_usd, 0);
+        insight3Title = `High Free-Traffic Upside (DR ${mb ? mb.dr.toFixed(0) : "39"})`;
+        insight3Body = `multi-byte.com already matches Birdie's authority (DR 39 vs 40), while HK rivals capture ${fmtUSD(rivalsVal, 0)}/mo in free SEO traffic on low-difficulty port-in terms.`;
+      }
+
+      document.getElementById("execInsights").innerHTML = `
+        <div class="insight-card">
+          <div class="insight-num in-1">01</div>
+          <div>
+            <div class="insight-kicker">Acquisition Pace</div>
+            <div class="insight-title">${fmtHKD(s.cpa, 2)} Cost / Lead (${cpaDiffStr})</div>
+            <div class="insight-body">${s.conversions.toFixed(1)} qualified leads from ${fmtHKD(s.cost, 0)} spend${currentPeriod === "mtd" ? ` — pacing for ~${projLeads} leads this month within budget.` : ` in ${p.label}.`}</div>
+          </div>
         </div>
-        <div class="pacing-track">
-          <div class="pacing-fill" style="width:${pctSpend.toFixed(1)}%;"></div>
-          <div class="pacing-mark" style="left:${Math.min(99.5, pctTime).toFixed(1)}%;" title="Elapsed time %"></div>
+        <div class="insight-card">
+          <div class="insight-num in-2">02</div>
+          <div>
+            <div class="insight-kicker">Top ROI Lever</div>
+            <div class="insight-title">${insight2Title}</div>
+            <div class="insight-body">${insight2Body}</div>
+          </div>
         </div>
-        <div class="pacing-foot">
-          <span>Daily Avg: <strong style="color:var(--fg);">${fmtHKD(avg, 1)}</strong> vs HK$${DATA.daily_budget}/day cap</span>
-          <span>${currentPeriod === "mtd"
-            ? `Projected Full Month: <strong style="color:var(--fg);">${fmtHKD(proj, 0)}</strong> (~${Math.round((p.summary.conversions / Math.max(1, p.days_elapsed)) * p.days_in_month)} leads)`
-            : `Period: ${p.range}`}</span>
+        <div class="insight-card">
+          <div class="insight-num in-3">03</div>
+          <div>
+            <div class="insight-kicker">Strategic Growth</div>
+            <div class="insight-title">${insight3Title}</div>
+            <div class="insight-body">${insight3Body}</div>
+          </div>
         </div>
       `;
     }
 
-    function renderKPIs() {
+    function renderExecHero() {
+      const p = DATA.periods[currentPeriod];
+      const s = p.summary;
+      const b = DATA.baselines[currentPeriod];
+      const target = DATA.daily_budget * p.days_in_month;
+      const pctSpend = Math.min(100, target ? (s.cost / target * 100) : 0);
+      const pctTime = p.days_in_month ? (p.days_elapsed / p.days_in_month * 100) : 100;
+      const projLeads = Math.round((s.conversions / Math.max(1, p.days_elapsed)) * p.days_in_month);
+      const ga4Pages = (p.ga4 && p.ga4.pages) || [];
+      const totSess = ga4Pages.reduce((sum, x) => sum + x.sessions, 0);
+      const totEng = ga4Pages.reduce((sum, x) => sum + x.engaged_sessions, 0);
+      const engRate = totSess ? (totEng / totSess * 100).toFixed(1) + "%" : "—";
+
+      document.getElementById("execHero").innerHTML = `
+        <div class="hero-kpi">
+          <div class="hero-top">
+            <span class="hero-lbl">Total Ad Investment</span>
+            <span class="pill num">${pctSpend.toFixed(0)}% of Cap</span>
+          </div>
+          <div class="hero-val num">${fmtHKD(s.cost, 0)}</div>
+          <div class="mini-track">
+            <div class="mini-fill" style="width:${pctSpend.toFixed(1)}%;"></div>
+            <div class="mini-mark" style="left:${Math.min(99, pctTime).toFixed(1)}%;" title="Time elapsed"></div>
+          </div>
+          <div class="hero-foot">
+            <span>${deltaHTML(s.cost, b?.cost, false, false)}</span>
+            <span class="mono">Cap ${fmtHKD(target, 0)}</span>
+          </div>
+        </div>
+
+        <div class="hero-kpi">
+          <div class="hero-top">
+            <span class="hero-lbl">Qualified Leads</span>
+            <span class="pill pill-win num">${currentPeriod === "mtd" ? `~${projLeads} Proj.` : `${(s.conversions / Math.max(1, p.days_elapsed)).toFixed(1)}/day`}</span>
+          </div>
+          <div class="hero-val num">${s.conversions.toFixed(1)}</div>
+          <div style="font-size:12px;color:var(--muted);">HK$48 Mobile Plan form inquiries</div>
+          <div class="hero-foot">
+            <span>${deltaHTML(s.conversions, b?.conversions, false, false)}</span>
+            <span class="num">${(s.conversions / Math.max(1, p.daily.length)).toFixed(1)} / day</span>
+          </div>
+        </div>
+
+        <div class="hero-kpi">
+          <div class="hero-top">
+            <span class="hero-lbl">Cost Per Lead (CPA)</span>
+            <span class="pill">HK$3 CPC Cap</span>
+          </div>
+          <div class="hero-val num">${fmtHKD(s.cpa, 2)}</div>
+          <div style="font-size:12px;color:var(--muted);">Avg CPC ${fmtHKD(s.cpc, 2)} · Search IS ${s.search_is.toFixed(1)}%</div>
+          <div class="hero-foot">
+            <span>${deltaHTML(s.cpa, b?.cpa, true, false)}</span>
+            <span>Lower is better</span>
+          </div>
+        </div>
+
+        <div class="hero-kpi">
+          <div class="hero-top">
+            <span class="hero-lbl">Conversion &amp; Engagement</span>
+            <span class="pill">GA4 Verified</span>
+          </div>
+          <div class="hero-val num">${s.cvr.toFixed(2)}%</div>
+          <div style="font-size:12px;color:var(--muted);">GA4 Page Engagement: <strong style="color:var(--fg);">${engRate}</strong></div>
+          <div class="hero-foot">
+            <span>${deltaHTML(s.cvr, b?.cvr, false, true)}</span>
+            <span class="num">CTR ${s.ctr.toFixed(2)}%</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderExecFunnel() {
+      const p = DATA.periods[currentPeriod];
+      const s = p.summary;
+      const ga4Pages = (p.ga4 && p.ga4.pages) || [];
+      const totalSess = ga4Pages.reduce((sum, x) => sum + x.sessions, 0);
+      const totalEng = ga4Pages.reduce((sum, x) => sum + x.engaged_sessions, 0);
+
+      const stages = [
+        { lbl: "1. Search Impressions", sub: "Google HK visibility", val: s.impressions.toLocaleString(), width: 100, bg: "#1e3a8a", nextRate: `↓ CTR ${s.ctr.toFixed(2)}% click-through` },
+        { lbl: "2. Qualified Ad Clicks", sub: `Avg ${fmtHKD(s.cpc, 2)} / click`, val: s.clicks.toLocaleString(), width: 84, bg: "#1d63dc", nextRate: totalSess ? `↓ GA4 tracked visits (all channels)` : null },
+        ...(totalSess ? [
+          { lbl: "3. Landing Page Visits", sub: "Page A + B sessions", val: totalSess.toLocaleString(), width: 69, bg: "#0284c7", nextRate: `↓ ${(totalEng / totalSess * 100).toFixed(1)}% stayed & engaged` },
+          { lbl: "4. Engaged Readers", sub: "Active interest (GA4)", val: totalEng.toLocaleString(), width: 55, bg: "#0d9488", nextRate: `↓ ${s.cvr.toFixed(2)}% click-to-lead CVR` },
+        ] : []),
+        { lbl: totalSess ? "5. Qualified Leads" : "3. Qualified Leads", sub: `Cost ${fmtHKD(s.cpa, 2)} / lead`, val: s.conversions.toFixed(1), width: 42, bg: "#15803d", nextRate: null },
+      ];
+
+      document.getElementById("execFunnelCard").innerHTML = `
+        <div class="sec-head">
+          <div>
+            <h2>End-to-End Marketing Funnel</h2>
+            <p class="sub">From Google HK search impression to customer inquiry (${p.label})</p>
+          </div>
+        </div>
+        <div class="funnel-stage-list">
+          ${stages.map(st => `
+            <div class="f-step">
+              <div class="f-bar-box">
+                <div class="f-trap" style="width:${st.width}%;background:${st.bg};min-width:210px;">
+                  <div>
+                    <div>${st.lbl}</div>
+                    <div style="font-size:10.5px;opacity:0.85;font-weight:500;">${st.sub}</div>
+                  </div>
+                  <div class="f-trap-val num">${st.val}</div>
+                </div>
+              </div>
+              ${st.nextRate ? `<div class="f-connector">${st.nextRate}</div>` : ""}
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function renderExecDonuts() {
+      const p = DATA.periods[currentPeriod];
+
+      // 1. Donut: Landing Page A vs B Leads
+      const adsP = p.ads_pages || [];
+      const pA = adsP.find(x => x.variant === "Page A") || { conversions: 0, cpa: 0, cost: 0 };
+      const pB = adsP.find(x => x.variant === "Page B") || { conversions: 0, cpa: 0, cost: 0 };
+      const totLP = (pA.conversions + pB.conversions) || 0;
+      const abSegs = [
+        { name: "Page A (Winner)", value: pA.conversions, color: "#15803d", extra: pA.cpa ? `${fmtHKD(pA.cpa, 1)} CPA` : "—" },
+        { name: "Page B", value: pB.conversions, color: "#94a3b8", extra: pB.cpa ? `${fmtHKD(pB.cpa, 1)} CPA` : "—" },
+      ];
+      document.getElementById("donutAB").innerHTML = `
+        <div class="sec-head" style="margin-bottom:8px;">
+          <div>
+            <h2>Leads by Landing Page</h2>
+            <p class="sub">Page A vs Page B share &amp; CPA</p>
+          </div>
+        </div>
+        <div class="donut-wrap">
+          ${buildDonutSVG(abSegs, totLP.toFixed(1), "Total Leads")}
+          <div class="donut-leg">
+            ${abSegs.map(seg => `
+              <div class="d-row">
+                <div class="d-left">
+                  <span class="d-swatch" style="background:${seg.color};"></span>
+                  <div>
+                    <div class="d-name">${seg.name}</div>
+                    <div class="d-sub">${seg.extra}</div>
+                  </div>
+                </div>
+                <div class="d-val num">${totLP ? (seg.value / totLP * 100).toFixed(0) : 0}%<div class="d-sub">${seg.value.toFixed(1)} leads</div></div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+
+      // 2. Donut: Ad Spend by Device
+      const devs = p.devices || [];
+      const totDevCost = devs.reduce((s, x) => s + x.cost, 0);
+      const devColors = { MOBILE: "#1d63dc", DESKTOP: "#0d9488", TABLET: "#cbd5e1" };
+      const devNames = { MOBILE: "Mobile", DESKTOP: "Desktop", TABLET: "Tablet" };
+      const devSegs = devs.map(d => ({
+        name: devNames[d.device] || d.device,
+        value: d.cost,
+        color: devColors[d.device] || "#64748b",
+        extra: d.conversions > 0 ? `${fmtHKD(d.cost / d.conversions, 1)} CPA · ${d.conversions.toFixed(1)} leads` : "0 leads",
+      }));
+      document.getElementById("donutDevice").innerHTML = `
+        <div class="sec-head" style="margin-bottom:8px;">
+          <div>
+            <h2>Spend Split by Device</h2>
+            <p class="sub">Mobile vs Desktop efficiency</p>
+          </div>
+        </div>
+        <div class="donut-wrap">
+          ${buildDonutSVG(devSegs, fmtHKD(totDevCost, 0), "Total Spend")}
+          <div class="donut-leg">
+            ${devSegs.map(seg => `
+              <div class="d-row">
+                <div class="d-left">
+                  <span class="d-swatch" style="background:${seg.color};"></span>
+                  <div>
+                    <div class="d-name">${seg.name}</div>
+                    <div class="d-sub">${seg.extra}</div>
+                  </div>
+                </div>
+                <div class="d-val num">${totDevCost ? (seg.value / totDevCost * 100).toFixed(0) : 0}%<div class="d-sub">${fmtHKD(seg.value, 0)}</div></div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+
+      // 3. Donut: GA4 Traffic Channel Mix
+      const chs = (p.ga4 && p.ga4.channels) || [];
+      const totCh = chs.reduce((s, x) => s + x.sessions, 0);
+      const chPalette = ["#1d63dc", "#0d9488", "#0284c7", "#15803d", "#94a3b8"];
+      const topChs = chs.slice(0, 4);
+      const chSegs = topChs.map((c, idx) => ({
+        name: c.channel,
+        value: c.sessions,
+        color: chPalette[idx % chPalette.length],
+        extra: `${c.form_users} unique leads · ${c.engagement_rate.toFixed(0)}% eng.`,
+      }));
+      document.getElementById("donutChannel").innerHTML = `
+        <div class="sec-head" style="margin-bottom:8px;">
+          <div>
+            <h2>Traffic Channel Mix (GA4)</h2>
+            <p class="sub">Landing visits across all sources</p>
+          </div>
+        </div>
+        <div class="donut-wrap">
+          ${buildDonutSVG(chSegs, totCh.toLocaleString(), "Visits")}
+          <div class="donut-leg">
+            ${chSegs.map(seg => `
+              <div class="d-row">
+                <div class="d-left">
+                  <span class="d-swatch" style="background:${seg.color};"></span>
+                  <div>
+                    <div class="d-name">${seg.name}</div>
+                    <div class="d-sub">${seg.extra}</div>
+                  </div>
+                </div>
+                <div class="d-val num">${totCh ? (seg.value / totCh * 100).toFixed(1) : 0}%<div class="d-sub">${seg.value.toLocaleString()}</div></div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderExecBars() {
+      const p = DATA.periods[currentPeriod];
+
+      // Left: Top Lead-Generating Keywords Horizontal Bar Chart
+      const kws = [...(p.keywords || [])]
+        .filter(k => k.conversions > 0)
+        .sort((a, b) => b.conversions - a.conversions)
+        .slice(0, 7);
+      const maxConv = Math.max(1, ...kws.map(k => k.conversions));
+
+      document.getElementById("barKeywords").innerHTML = `
+        <div class="sec-head">
+          <div>
+            <h2>Top Lead-Generating Search Terms</h2>
+            <p class="sub">Ranked by conversions · Bar color indicates CPA efficiency</p>
+          </div>
+          <div class="legend">
+            <span class="leg-item"><span class="d-swatch" style="background:#15803d;"></span>≤$50</span>
+            <span class="leg-item"><span class="d-swatch" style="background:#1d63dc;"></span>$51–80</span>
+            <span class="leg-item"><span class="d-swatch" style="background:#b45309;"></span>&gt;$80</span>
+          </div>
+        </div>
+        <div class="hbar-list">
+          ${kws.length ? kws.map(k => {
+            const cpa = k.cost / k.conversions;
+            const col = cpa <= 50 ? "#15803d" : (cpa <= 80 ? "#1d63dc" : "#b45309");
+            const pct = Math.max(6, k.conversions / maxConv * 100);
+            return `
+              <div class="hbar-item">
+                <div class="hbar-top">
+                  <span class="hbar-lbl">${k.text} <span class="pill">${k.match.slice(0, 3)}</span></span>
+                  <span class="hbar-meta num"><strong style="color:var(--fg);">${k.conversions.toFixed(1)} leads</strong> · <strong style="color:${col};">${fmtHKD(cpa, 1)} CPA</strong></span>
+                </div>
+                <div class="hbar-track"><div class="hbar-fill" style="width:${pct.toFixed(1)}%;background:${col};"></div></div>
+              </div>
+            `;
+          }).join("") : `<div class="sub">No converting keywords recorded yet in this window.</div>`}
+        </div>
+      `;
+
+      // Right: HK Competitor Organic Traffic Horizontal Bar Chart
+      const comps = (DATA.seo && DATA.seo.competitors) ? [...DATA.seo.competitors].sort((a, b) => b.org_traffic - a.org_traffic) : [];
+      const maxTr = Math.max(1, ...comps.map(c => c.org_traffic));
+      document.getElementById("barCompetitors").innerHTML = `
+        <div class="sec-head">
+          <div>
+            <h2>HK Competitor Organic Traffic Benchmark</h2>
+            <p class="sub">Monthly Hong Kong free Google search visits (Ahrefs)</p>
+          </div>
+          <span class="pill">Market Opportunity</span>
+        </div>
+        <div class="hbar-list">
+          ${comps.map(c => {
+            const pct = Math.max(3, c.org_traffic / maxTr * 100);
+            const col = c.is_client ? "#8b0e7b" : "#1d63dc";
+            return `
+              <div class="hbar-item">
+                <div class="hbar-top">
+                  <span class="hbar-lbl">${c.label} ${c.is_client ? '<span class="pill pill-client">CLIENT</span>' : ''} <span class="pill">DR ${c.dr.toFixed(0)}</span></span>
+                  <span class="hbar-meta num"><strong style="color:var(--fg);">${c.org_traffic.toLocaleString()}/mo</strong> · ${c.org_keywords} KWs</span>
+                </div>
+                <div class="hbar-track"><div class="hbar-fill" style="width:${pct.toFixed(1)}%;background:${col};"></div></div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+        <div class="note-box">
+          <strong style="color:var(--fg);">Takeaway:</strong> Multibyte's domain strength (<span class="mono">DR 39</span>) already rivals Birdie (<span class="mono">DR 40</span>). Adding dedicated HK SIM &amp; port-in SEO pages is the fastest path to free recurring leads.
+        </div>
+      `;
+    }
+
+    /* ================= DEEP-DIVE TAB RENDERERS ================= */
+
+    function renderSemKPIs() {
       const p = DATA.periods[currentPeriod];
       const s = p.summary;
       const b = DATA.baselines[currentPeriod];
@@ -605,11 +1064,11 @@
         { lbl: "CTR", val: s.ctr.toFixed(2) + "%", d: deltaHTML(s.ctr, b?.ctr, false, true), note: `${s.impressions.toLocaleString()} impr.` },
         { lbl: "Search Impr. Share", val: s.search_is.toFixed(1) + "%", d: deltaHTML(s.search_is, b?.search_is, false, true), note: "HK$3.00 CPC cap" }
       ];
-      document.getElementById("kpiGrid").innerHTML = cards.map(c => `
-        <div class="card kpi">
+      document.getElementById("semKpiGrid").innerHTML = cards.map(c => `
+        <div class="card kpi-mini">
           <div class="kpi-lbl">${c.lbl}</div>
           <div class="kpi-val num">${c.val}</div>
-          <div class="kpi-delta">${c.d}</div>
+          <div style="font-size:11.5px;">${c.d}</div>
           <div class="kpi-note">${c.note}</div>
         </div>
       `).join("");
@@ -655,33 +1114,6 @@
             <td class="r num" style="font-weight:700;">${k.conversions.toFixed(1)}</td>
             <td class="r num" style="font-weight:700;color:${cpaC};">${cpaT}</td>
           </tr>
-        `;
-      }).join("");
-    }
-
-    function renderDevices() {
-      const devs = DATA.periods[currentPeriod].devices;
-      const tot = devs.reduce((s, x) => s + x.cost, 0) || 1;
-      const names = { MOBILE: "Mobile", DESKTOP: "Desktop", TABLET: "Tablet" };
-      const cols = { MOBILE: "var(--dev1)", DESKTOP: "var(--dev2)", TABLET: "var(--dev3)" };
-      document.getElementById("devList").innerHTML = devs.map(d => {
-        const share = d.cost / tot * 100;
-        const cvr = d.clicks ? (d.conversions / d.clicks * 100) : 0;
-        const cpa = d.conversions > 0 ? fmtHKD(d.cost / d.conversions, 2) : "—";
-        return `
-          <div>
-            <div class="dev-row-top">
-              <strong>${names[d.device] || d.device} <span style="font-weight:400;color:var(--muted);">(${share.toFixed(1)}%)</span></strong>
-              <span class="mono num" style="font-weight:600;">${fmtHKD(d.cost, 0)} · ${d.conversions.toFixed(1)} leads</span>
-            </div>
-            <div class="dev-bar-bg">
-              <div class="dev-bar-fill" style="width:${Math.max(2, share).toFixed(1)}%;background:${cols[d.device] || 'var(--primary)'};"></div>
-            </div>
-            <div class="dev-row-bot num">
-              <span>${d.clicks.toLocaleString()} clicks · CVR ${cvr.toFixed(2)}%</span>
-              <span>CPA: <strong style="color:var(--fg);">${cpa}</strong></span>
-            </div>
-          </div>
         `;
       }).join("");
     }
@@ -744,7 +1176,7 @@
         <div class="sec-head">
           <div>
             <h2>Optimization Log &amp; Execution Timeline</h2>
-            <p class="sub">Verified structural, tracking, and bidding actions deployed on live account</p>
+            <p class="sub">Verified structural, tracking, and bidding actions deployed by ${DATA.prepared_by || "Anson Tung"}</p>
           </div>
         </div>
         <div class="opt-list">
@@ -782,11 +1214,11 @@
         const pricier = pA_ads.cpa <= pB_ads.cpa ? pB_ads : pA_ads;
         const savePct = ((pricier.cpa - cheaper.cpa) / pricier.cpa * 100).toFixed(1);
         bannerEl.innerHTML = `
-          <div><strong>Landing Page A/B Insight (${p.label}):</strong> <strong style="color:var(--success);">${cheaper.variant}</strong> delivers leads at <strong>${fmtHKD(cheaper.cpa, 2)} CPA</strong> vs ${fmtHKD(pricier.cpa, 2)} on ${pricier.variant} — <strong>${savePct}% lower acquisition cost</strong>.</div>
+          <div><strong>Landing Page A/B Finding (${p.label}):</strong> <strong style="color:var(--success);">${cheaper.variant}</strong> delivers leads at <strong>${fmtHKD(cheaper.cpa, 2)} CPA</strong> vs ${fmtHKD(pricier.cpa, 2)} on ${pricier.variant} — <strong>${savePct}% lower acquisition cost</strong>.</div>
           <span class="pill pill-win">${cheaper.variant} Outperforming</span>
         `;
       } else {
-        bannerEl.innerHTML = `<div><strong>Landing Page A/B Performance (${p.label}):</strong> Combined Google Ads conversion cost + GA4 engagement metrics strictly filtered to <span class="mono">/html/hkNumber-</span> pages.</div>`;
+        bannerEl.innerHTML = `<div><strong>Landing Page A/B Performance (${p.label}):</strong> Combined Google Ads conversion cost + GA4 engagement strictly filtered to <span class="mono">/html/hkNumber-</span> pages.</div>`;
       }
 
       document.getElementById("abCards").innerHTML = ["Page A", "Page B"].map(v => {
@@ -802,7 +1234,7 @@
               </div>
               <div class="r">
                 <div style="font-size:11px;color:var(--muted);font-weight:600;">Google Ads CPA</div>
-                <div class="num" style="font-size:20px;font-weight:700;color:${isWin ? "var(--success)" : "var(--fg)"};">${a.cpa > 0 ? fmtHKD(a.cpa, 2) : "—"}</div>
+                <div class="num" style="font-size:21px;font-weight:750;color:${isWin ? "var(--success)" : "var(--fg)"};">${a.cpa > 0 ? fmtHKD(a.cpa, 2) : "—"}</div>
               </div>
             </div>
             <div class="ab-metrics num">
@@ -814,56 +1246,20 @@
               <div class="ab-m"><div class="ab-m-lbl">Avg Time</div><div class="ab-m-val">${fmtDur(g.avg_duration)}</div></div>
             </div>
             <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);padding-top:4px;border-top:1px solid var(--border);">
-              <span>GA4 Unique Form Submitters: <strong style="color:var(--fg);">${g.form_users}</strong> (${g.unique_cvr.toFixed(2)}% of sessions)</span>
-              <span>Raw Form Clicks: ${g.form_events}</span>
+              <span>GA4 Unique Submitters: <strong style="color:var(--fg);">${g.form_users}</strong> (${g.unique_cvr.toFixed(2)}% CVR)</span>
+              <span>Raw Form Events: ${g.form_events}</span>
             </div>
           </div>
         `;
       }).join("");
 
-      // Funnel Card
-      const totalClicks = p.summary.clicks || 0;
-      const totalSess = (ga4.pages || []).reduce((s, x) => s + x.sessions, 0);
-      const totalEng = (ga4.pages || []).reduce((s, x) => s + x.engaged_sessions, 0);
-      const totalUniqueLeads = (ga4.pages || []).reduce((s, x) => s + x.form_users, 0);
-      const maxF = Math.max(totalClicks, totalSess, 1);
-      const steps = [
-        { lbl: "1. Google Ads Clicks", val: totalClicks, pct: 100, note: `${fmtHKD(p.summary.cpc, 2)} avg CPC`, col: "var(--primary)" },
-        { lbl: "2. GA4 Landing Sessions (Page A+B)", val: totalSess, pct: Math.min(100, totalSess / maxF * 100), note: "All channels on hkNumber- pages", col: "#3b82f6" },
-        { lbl: "3. Engaged Sessions (GA4)", val: totalEng, pct: Math.min(100, totalEng / maxF * 100), note: `${totalSess ? (totalEng / totalSess * 100).toFixed(1) : 0}% engagement rate`, col: "var(--teal)" },
-        { lbl: "4. Unique Form Submitters (GA4)", val: totalUniqueLeads, pct: Math.max(3, totalUniqueLeads / maxF * 100), note: `${totalSess ? (totalUniqueLeads / totalSess * 100).toFixed(2) : 0}% unique session CVR`, col: "var(--success)" },
-      ];
-      document.getElementById("funnelCard").innerHTML = `
-        <div class="sec-head">
-          <div>
-            <h2>Landing Page Conversion Funnel</h2>
-            <p class="sub">${p.range}</p>
-          </div>
-        </div>
-        <div class="funnel-list">
-          ${steps.map(st => `
-            <div class="funnel-row">
-              <div class="funnel-top">
-                <strong>${st.lbl}</strong>
-                <span class="mono num"><strong>${st.val.toLocaleString()}</strong> <span style="color:var(--muted);">· ${st.note}</span></span>
-              </div>
-              <div class="funnel-bg"><div class="funnel-fill" style="width:${st.pct.toFixed(1)}%;background:${st.col};"></div></div>
-            </div>
-          `).join("")}
-        </div>
-        <div class="note-box">
-          <strong style="color:var(--fg);">Clean Attribution:</strong> GA4 figures exclude unrelated store pages (such as Pocket WiFi / IoT pages). GTM v17 was deployed Dec 20, 2026 to permanently restrict form triggers to <span class="mono">hkNumber-</span> URLs.
-        </div>
-      `;
-
-      // Channel Attribution Table
       const chs = ga4.channels || [];
       const totChSess = chs.reduce((s, x) => s + x.sessions, 0) || 1;
       document.getElementById("channelCard").innerHTML = `
         <div class="sec-head">
           <div>
             <h2>GA4 All-Channel Attribution</h2>
-            <p class="sub">Traffic &amp; unique form leads on HK$48 landing pages (${p.label})</p>
+            <p class="sub">Traffic &amp; unique form leads exclusively on HK$48 landing pages (${p.label})</p>
           </div>
         </div>
         <div class="table-wrap">
@@ -876,7 +1272,7 @@
                 <th class="r">Eng. Rate</th>
                 <th class="r">Avg Time</th>
                 <th class="r">Unique Leads</th>
-                <th class="r">CVR</th>
+                <th class="r">Unique CVR</th>
               </tr>
             </thead>
             <tbody>
@@ -914,7 +1310,7 @@
         { lbl: "Top Rival Free Traffic", val: `${topRival.org_traffic.toLocaleString()}/mo`, note: `${topRival.label} (HK Google)` },
         { lbl: "Rivals' Organic Value", val: `${fmtUSD(rivalTrafficVal, 0)}/mo`, note: "Combined monthly SEO value" },
       ].map(k => `
-        <div class="card kpi">
+        <div class="card kpi-mini">
           <div class="kpi-lbl">${k.lbl}</div>
           <div class="kpi-val num">${k.val}</div>
           <div class="kpi-note">${k.note}</div>
@@ -964,9 +1360,6 @@
             </tbody>
           </table>
         </div>
-        <div class="note-box">
-          <strong style="color:var(--fg);">Strategic Insight:</strong> <span class="mono">multi-byte.com</span> already holds <strong>DR ${clientMall.dr}</strong> (matching Birdie's DR 40 and exceeding ValueGB's DR 33), yet ranks for only 3 HK keywords. Publishing dedicated HK SIM &amp; number port-in SEO landing pages can capture high-intent organic clicks and reduce blended CPA.
-        </div>
       `;
 
       const opps = seo.opportunities || [];
@@ -974,7 +1367,7 @@
         <div class="sec-head">
           <div>
             <h2>SEM × SEO High-Intent HK Opportunities</h2>
-            <p class="sub">Non-brand HK physical SIM &amp; mobile plan keywords where rivals capture free Google traffic (physical SIM only)</p>
+            <p class="sub">Non-brand HK physical SIM &amp; mobile plan keywords where rivals capture free Google traffic</p>
           </div>
         </div>
         <div class="table-wrap">
@@ -1014,14 +1407,14 @@
       return getComputedStyle(document.documentElement).getPropertyValue(n).trim();
     }
 
-    function drawChart() {
-      const canvas = document.getElementById("dailyChart");
+    function drawDailyChart(canvasId, subId) {
+      const canvas = document.getElementById(canvasId);
       if (!canvas || !DATA) return;
       const rect = canvas.getBoundingClientRect();
       if (rect.width < 50) return;
       const dpr = window.devicePixelRatio || 1;
       const W = Math.max(300, rect.width);
-      const H = 275;
+      const H = 295;
       canvas.width = W * dpr;
       canvas.height = H * dpr;
       const ctx = canvas.getContext("2d");
@@ -1029,7 +1422,8 @@
 
       const p = DATA.periods[currentPeriod];
       const rows = p.daily;
-      document.getElementById("chartSub").textContent = p.range;
+      const subEl = document.getElementById(subId);
+      if (subEl) subEl.textContent = p.range;
 
       const cMuted = cssVar("--muted");
       const cBorder = cssVar("--border");
@@ -1079,7 +1473,7 @@
         ctx.fillStyle = cBar;
         ctx.globalAlpha = 0.78;
         ctx.beginPath();
-        if (ctx.roundRect) ctx.roundRect(cx - barW / 2, padT + ch - bh, barW, bh, [3, 3, 0, 0]);
+        if (ctx.roundRect) ctx.roundRect(cx - barW / 2, padT + ch - bh, barW, bh, [4, 4, 0, 0]);
         else ctx.rect(cx - barW / 2, padT + ch - bh, barW, bh);
         ctx.fill();
         ctx.globalAlpha = 1;
@@ -1101,12 +1495,11 @@
           ctx.fillText("★", cx, padT - 4);
           ctx.font = "12px sans-serif";
         }
-
         chartMeta.push({ x: cx, bw: stepX, row: r, opt: optTag });
       });
 
       ctx.strokeStyle = cLine;
-      ctx.lineWidth = 2.4;
+      ctx.lineWidth = 2.5;
       ctx.beginPath();
       rows.forEach((r, i) => {
         const cx = padL + i * stepX + stepX / 2;
@@ -1121,7 +1514,7 @@
         const cy = padT + ch - (r.conversions / maxConv) * ch;
         ctx.fillStyle = cLine;
         ctx.beginPath();
-        ctx.arc(cx, cy, 3.5, 0, Math.PI * 2);
+        ctx.arc(cx, cy, 3.6, 0, Math.PI * 2);
         ctx.fill();
       });
 
@@ -1139,16 +1532,19 @@
       document.querySelectorAll("#periodTabs .btn").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.period === currentPeriod);
       });
-      renderPacing();
-      renderKPIs();
+      renderExecInsights();
+      renderExecHero();
+      renderExecFunnel();
+      renderExecDonuts();
+      renderExecBars();
+      renderSemKPIs();
       renderAdGroups();
       renderKeywords();
-      renderDevices();
       renderHeatmap();
       renderOptimizations();
       renderGA4Tab();
       renderSEOTab();
-      if (currentTab === "sem") drawChart();
+      if (currentTab === "exec") drawDailyChart("execChart", "execChartSub");
     }
 
     function b64ToBytes(b64) {
@@ -1191,11 +1587,11 @@
 
     function openDashboard(decrypted) {
       DATA = decrypted;
-      document.title = "HK$48 Mobile Plan — Live Digital Performance";
+      document.title = "MB Multibyte Info — Executive Growth Report (by Anson Tung)";
       buildShell();
       renderAll();
       if (!resizeBound) {
-        window.addEventListener("resize", () => { if (currentTab === "sem") drawChart(); });
+        window.addEventListener("resize", () => { if (currentTab === "exec") drawDailyChart("execChart", "execChartSub"); });
         resizeBound = true;
       }
     }
@@ -1205,8 +1601,8 @@
       sessionStorage.removeItem(STORAGE_KEY);
       DATA = null;
       kwQuery = "";
-      currentTab = "sem";
-      document.title = "Live Performance Dashboard";
+      currentTab = "exec";
+      document.title = "Executive Digital Performance Portal";
       renderGate();
     }
 
@@ -1223,8 +1619,8 @@
               </div>
               <button type="button" class="btn btn-ghost" id="gateThemeBtn" title="Toggle Light/Dark">Theme</button>
             </div>
-            <h1 class="gate-title">Client Performance Dashboard</h1>
-            <p class="gate-sub">Enter passcode to decrypt live Google Ads, GA4 &amp; SEO metrics.</p>
+            <h1 class="gate-title">Executive Performance Portal</h1>
+            <p class="gate-sub">Enter passcode to unlock live campaign insights &amp; analytics.</p>
             <form id="gateForm" autocomplete="off">
               <div class="gate-field">
                 <input id="gateInput" class="gate-input" type="password" placeholder="Enter passcode" autocomplete="current-password" required autofocus />
@@ -1236,10 +1632,10 @@
                   <span>Remember on this device</span>
                 </label>
               </div>
-              <button type="submit" class="gate-btn" id="gateSubmit">Unlock Dashboard</button>
+              <button type="submit" class="gate-btn" id="gateSubmit">Unlock Report</button>
               <div class="gate-err" id="gateErr">${initialError}</div>
             </form>
-            <div class="gate-foot">End-to-end AES-256-GCM encrypted · Auto-synced hourly</div>
+            <div class="gate-foot">Managed by Anson Tung · AES-256-GCM Encrypted</div>
           </div>
         </div>
       `;
@@ -1279,7 +1675,7 @@
           openDashboard(decrypted);
         } catch (err) {
           submitBtn.disabled = false;
-          submitBtn.textContent = "Unlock Dashboard";
+          submitBtn.textContent = "Unlock Report";
           errEl.textContent = err.message && err.message.includes("HTTPS")
             ? err.message
             : "Incorrect passcode. Please try again.";
@@ -1310,7 +1706,7 @@
         }
         renderGate();
       } catch (err) {
-        document.getElementById("app").innerHTML = `<div class="card">Failed to load encrypted dashboard data (${err.message}).</div>`;
+        document.getElementById("app").innerHTML = `<div class="card">Failed to load encrypted report (${err.message}).</div>`;
       }
     }
     init();

@@ -571,7 +571,7 @@ def decrypt_existing_payload(passcode: str):
         return None
 
 
-def load_seo_block(passcode: str):
+def load_seo_block(prev_payload):
     seed_path = os.environ.get("SEO_SEED_PATH", "").strip()
     if seed_path and Path(seed_path).exists():
         raw = json.loads(Path(seed_path).read_text(encoding="utf-8"))
@@ -582,9 +582,17 @@ def load_seo_block(passcode: str):
             if not any(b in o.get("keyword", "").lower() for b in bad_terms)
         ]
         return raw
-    prev = decrypt_existing_payload(passcode)
-    if prev and prev.get("seo"):
-        return prev["seo"]
+    if prev_payload and prev_payload.get("seo"):
+        return prev_payload["seo"]
+    return None
+
+
+def load_logo_b64(prev_payload):
+    seed_path = os.environ.get("LOGO_SEED_PATH", "").strip()
+    if seed_path and Path(seed_path).exists():
+        return Path(seed_path).read_text(encoding="utf-8").strip()
+    if prev_payload and prev_payload.get("client_logo"):
+        return prev_payload["client_logo"]
     return None
 
 
@@ -603,6 +611,7 @@ def main():
     if not passcode:
         raise RuntimeError("DASHBOARD_PASSCODE environment variable is required to encrypt output.")
 
+    prev_payload = decrypt_existing_payload(passcode)
     ads_headers = get_ads_headers()
     ga4_headers = get_ga4_headers()
     now_hkt = datetime.now(HKT)
@@ -696,6 +705,9 @@ def main():
 
     payload = {
         "updated_at": now_hkt.strftime("%Y-%m-%d %H:%M HKT"),
+        "client_name": "MB 博元訊息 · Multibyte Info",
+        "prepared_by": "Anson Tung",
+        "client_logo": load_logo_b64(prev_payload),
         "account_id": f"{CID[:3]}-{CID[3:6]}-{CID[6:]}",
         "ga4_property_id": GA4_PROPERTY_ID,
         "campaign": camp_name,
@@ -705,7 +717,7 @@ def main():
         "periods": periods,
         "heatmap": fetch_heatmap(ads_headers, today),
         "optimizations": OPTIMIZATION_LOG,
-        "seo": load_seo_block(passcode),
+        "seo": load_seo_block(prev_payload),
     }
     write_encrypted_output(payload, passcode)
 
