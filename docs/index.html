@@ -345,6 +345,61 @@
     .dr-bar { width: 54px; height: 7px; border-radius: 99px; background: var(--border); overflow: hidden; display: inline-block; }
     .dr-fill { height: 100%; border-radius: 99px; background: var(--primary); }
 
+    /* Management Diagnosis & Strategy Board */
+    .diag-list { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+    .diag-item { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 10px; background: var(--subtle); border: 1px solid var(--border); font-size: 12.6px; }
+    .diag-dot { width: 8px; height: 8px; border-radius: 50%; margin-top: 6px; flex-shrink: 0; }
+    .diag-good { background: var(--success); }
+    .diag-warn { background: var(--warning); }
+    .diag-title { font-weight: 700; color: var(--fg); margin-bottom: 2px; }
+    .diag-text { color: var(--muted); line-height: 1.45; }
+
+    .phase-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    @media (max-width: 960px) { .phase-grid { grid-template-columns: 1fr; } }
+    .phase-card {
+      background: var(--subtle); border: 1px solid var(--border); border-radius: 12px;
+      padding: 16px 18px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .phase-badge {
+      display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 9px;
+      border-radius: 999px; width: fit-content;
+    }
+    .pb-1 { background: var(--success-soft); color: var(--success); }
+    .pb-2 { background: var(--primary-soft); color: var(--primary); }
+    .pb-3 { background: var(--teal-soft); color: var(--teal); }
+    .phase-ul { margin: 0; padding-left: 16px; display: flex; flex-direction: column; gap: 8px; font-size: 12.5px; color: var(--muted); }
+    .phase-ul li strong { color: var(--fg); }
+
+    .cadence-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    @media (max-width: 1020px) { .cadence-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 560px) { .cadence-grid { grid-template-columns: 1fr; } }
+    .cadence-card {
+      background: var(--subtle); border: 1px solid var(--border); border-radius: 12px;
+      padding: 14px 16px; display: flex; flex-direction: column; gap: 6px;
+    }
+    .cadence-freq { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--primary); }
+    .cadence-title { font-size: 14px; font-weight: 700; color: var(--fg); }
+    .cadence-desc { font-size: 12.2px; color: var(--muted); line-height: 1.45; }
+
+    .target-strip { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px; }
+    @media (max-width: 960px) { .target-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .target-box { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+    .target-lbl { font-size: 11px; font-weight: 600; color: var(--muted); }
+    .target-val { font-size: 19px; font-weight: 750; color: var(--fg); margin: 2px 0; }
+    .target-sub { font-size: 11px; color: var(--success); font-weight: 600; }
+
+    .biz-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    @media (max-width: 960px) { .biz-grid { grid-template-columns: 1fr; } }
+    .biz-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 18px 20px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 8px;
+    }
+    .biz-kicker { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--primary); }
+    .biz-big { font-size: 26px; font-weight: 800; letter-spacing: -0.03em; color: var(--success); line-height: 1.15; }
+    .biz-title { font-size: 14px; font-weight: 700; color: var(--fg); }
+    .biz-desc { font-size: 12.4px; color: var(--muted); line-height: 1.48; }
+    .pos-svg { width: 100%; height: auto; display: block; max-height: 310px; }
+
     footer {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
       font-size: 12px; color: var(--muted); padding: 10px 4px 2px; border-top: 1px solid var(--border);
@@ -517,6 +572,7 @@
         <nav class="nav-bar">
           <div class="nav-tabs" id="moduleTabs">
             <button class="nav-tab active" data-tab="exec">Executive Summary</button>
+            <button class="nav-tab" data-tab="strategy">Strategy &amp; Action Plan</button>
             <button class="nav-tab" data-tab="sem">SEM Deep Dive</button>
             ${hasGA4 ? `<button class="nav-tab" data-tab="ga4">GA4 &amp; Page A/B</button>` : ""}
             ${hasSEO ? `<button class="nav-tab" data-tab="seo">SEO &amp; Competitors</button>` : ""}
@@ -564,6 +620,21 @@
             <div class="card" id="barKeywords"></div>
             <div class="card" id="barCompetitors"></div>
           </section>
+
+          <section class="grid-2" id="execDiagnosis"></section>
+        </div>
+
+        <!-- TAB 2: STRATEGY, COMPETITOR GAP & ACTION PLAN -->
+        <div id="pane-strategy" class="tab-pane">
+          <section class="biz-grid" id="stratBizValue"></section>
+          <section class="grid-5-7">
+            <div class="card" id="stratPosCard"></div>
+            <div class="card" id="stratRankGapCard"></div>
+          </section>
+          <section class="card" id="stratGapCard"></section>
+          <section class="card" id="stratRoadmapCard"></section>
+          <section class="grid-2" id="stratKwCards"></section>
+          <section class="card" id="stratCadenceCard"></section>
         </div>
 
         <!-- TAB 2: SEM DEEP DIVE -->
@@ -1528,6 +1599,434 @@
       });
     }
 
+    function renderExecDiagnosis() {
+      const p = DATA.periods[currentPeriod];
+      const s = p.summary;
+      const pA = (p.ads_pages || []).find(x => x.variant === "Page A");
+      const pB = (p.ads_pages || []).find(x => x.variant === "Page B");
+      const ga4A = ((p.ga4 && p.ga4.pages) || []).find(x => x.variant === "Page A");
+      const mbSeo = ((DATA.seo && DATA.seo.competitors) || []).find(c => c.domain === "multi-byte.com");
+      const birdie = ((DATA.seo && DATA.seo.competitors) || []).find(c => c.domain === "birdie.com.hk");
+      const clicksPerLead = s.cvr > 0 ? Math.round(100 / s.cvr) : "—";
+
+      const goodItems = [
+        {
+          title: `Page A Converts at ${pA && pA.cpa ? fmtHKD(pA.cpa, 2) : "Sub-$50"} CPA`,
+          text: pA && pB && pA.cpa && pB.cpa
+            ? `Page A delivers ${pA.conversions.toFixed(1)} leads at ${pA.cvr.toFixed(2)}% CVR (${ga4A ? ga4A.engagement_rate.toFixed(1) + "% GA4 engagement" : "strong engagement"}) — ${((pB.cpa - pA.cpa) / pB.cpa * 100).toFixed(0)}% cheaper than Page B.`
+            : "Page A consistently outperforms on engagement and conversion rate."
+        },
+        {
+          title: "Strong Domain Authority Already Built",
+          text: `multi-byte.com holds Domain Rating ${mbSeo ? mbSeo.dr.toFixed(0) : "39"} — matching Birdie (DR ${birdie ? birdie.dr.toFixed(0) : "40"}) and ahead of ValueGB (DR 33), giving us a strong base for free SEO growth.`
+        },
+        {
+          title: "Clean Tracking & Cost Controls Live",
+          text: `GTM v17 eliminated 43% cross-page event noise; Google Ads runs ONE_PER_CLICK with HK$3.00 CPC cap and paused worst-CPA hours (05:00 & 12:00 HKT). Currently ~1 in every ${clicksPerLead} ad clicks generates a lead.`
+        }
+      ];
+
+      const improveItems = [
+        {
+          title: `Traffic Still Over-Weighted Toward Page B`,
+          text: pA && pB && (pA.cost + pB.cost) > 0
+            ? `Page B absorbed ${(pB.cost / (pA.cost + pB.cost) * 100).toFixed(0)}% of spend (${fmtHKD(pB.cost, 0)}) at ${fmtHKD(pB.cpa, 2)} CPA. Reallocating 80%+ of clicks to Page A is our fastest lever to drop blended CPA below HK$55.`
+            : "Consolidating paid traffic onto the winning landing page will immediately reduce blended CPA."
+        },
+        {
+          title: "Large Organic Search Gap vs HK Rivals",
+          text: `Multibyte ranks for 41 HK keywords (27 visits/mo) vs Birdie (544 KWs / 4,588 visits) and Club SIM (496 KWs / 6,904 visits). Dedicated HK port-in & SIM SEO pages will unlock free recurring leads.`
+        },
+        {
+          title: "14-Day Learning Phase & Backend Lead Confirmation",
+          text: "The 3 new Exact Match Ad Groups (19 new HK keywords) need 14-day review to scale winners; adding 1 line of JS on backend form success will bring GA4/Ads lead precision to 100%."
+        }
+      ];
+
+      document.getElementById("execDiagnosis").innerHTML = `
+        <div class="card">
+          <div class="sec-head" style="margin-bottom:4px;">
+            <div>
+              <h2>What's Working Well</h2>
+              <p class="sub">Proven strengths driving current lead performance</p>
+            </div>
+            <span class="pill pill-win">Keep &amp; Scale</span>
+          </div>
+          <ul class="diag-list">
+            ${goodItems.map(i => `<li class="diag-item"><span class="diag-dot diag-good"></span><div><div class="diag-title">${i.title}</div><div class="diag-text">${i.text}</div></div></li>`).join("")}
+          </ul>
+        </div>
+        <div class="card">
+          <div class="sec-head" style="margin-bottom:4px;">
+            <div>
+              <h2>Where We Can Improve</h2>
+              <p class="sub">High-impact bottlenecks &amp; immediate upside</p>
+            </div>
+            <span class="pill" style="color:var(--warning);border-color:var(--warning);background:var(--warning-soft);">Priority Focus</span>
+          </div>
+          <ul class="diag-list">
+            ${improveItems.map(i => `<li class="diag-item"><span class="diag-dot diag-warn"></span><div><div class="diag-title">${i.title}</div><div class="diag-text">${i.text}</div></div></li>`).join("")}
+          </ul>
+        </div>
+      `;
+    }
+
+    function renderStrategyTab() {
+      const p = DATA.periods[currentPeriod];
+      const s = p.summary;
+      const pA = (p.ads_pages || []).find(x => x.variant === "Page A");
+      const pB = (p.ads_pages || []).find(x => x.variant === "Page B");
+      const opps = (DATA.seo && DATA.seo.opportunities) || [];
+      const comps = (DATA.seo && DATA.seo.competitors) || [];
+      const preparedBy = DATA.prepared_by || "Anson Tung";
+
+      // 0A. Commercial Value & Efficiency Impact Cards (Translating Data -> Business Value)
+      const shiftSpend = pB ? pB.cost * 0.8 : 0;
+      const extraLeadsNow = (pA && pB && pA.cpa > 0 && pB.cpa > 0)
+        ? Math.max(0, Math.round((shiftSpend / pA.cpa) - (shiftSpend / pB.cpa)))
+        : 35;
+      const scaleFactor = p.days_in_month / Math.max(1, p.days_elapsed);
+      const extraLeadsMonthly = Math.round(extraLeadsNow * scaleFactor);
+      const rivalFreeTraffic = comps.filter(c => !c.is_client).reduce((sum, x) => sum + x.org_traffic, 0);
+      const rivalValHKD = Math.round(comps.filter(c => !c.is_client).reduce((sum, x) => sum + x.org_cost_usd, 0) * 7.8);
+      const targetFreeVisits = Math.round(rivalFreeTraffic * 0.10);
+      const targetFreeLeads = Math.round(targetFreeVisits * 0.043);
+      const annualAdSavings = targetFreeLeads * 55 * 12;
+
+      document.getElementById("stratBizValue").innerHTML = `
+        <div class="biz-card">
+          <div class="biz-kicker">Commercial Impact 01 · Immediate Efficiency</div>
+          <div class="biz-big num">+${extraLeadsMonthly} Extra Leads / mo</div>
+          <div class="biz-title">Same HK$9,300 Budget → Higher Output</div>
+          <div class="biz-desc">Shifting 80% of Page B spend (${pB ? fmtHKD(pB.cpa, 1) : "HK$97"} CPA) onto Page A (${pA ? fmtHKD(pA.cpa, 1) : "HK$45"} CPA) cuts blended CPA from <strong>${fmtHKD(s.cpa, 1)}</strong> toward <strong>~HK$50</strong> without spending an extra dollar.</div>
+        </div>
+        <div class="biz-card">
+          <div class="biz-kicker">Commercial Impact 02 · Free Organic Equity</div>
+          <div class="biz-big num">~${fmtHKD(annualAdSavings, 0)} / yr Saved</div>
+          <div class="biz-title">Capture Just 10% of Rivals' Free Traffic</div>
+          <div class="biz-desc">HK rivals earn <strong>${rivalFreeTraffic.toLocaleString()} free visits/mo</strong> (worth ~${fmtHKD(rivalValHKD, 0)}/mo in ad spend). Capturing 10% (~${targetFreeVisits.toLocaleString()} visits) at 4.3% CVR yields <strong>~${targetFreeLeads} free leads/mo</strong>.</div>
+        </div>
+        <div class="biz-card">
+          <div class="biz-kicker">Commercial Impact 03 · Decision Clarity</div>
+          <div class="biz-big num">43% Noise Removed</div>
+          <div class="biz-title">Clean Data Protects Sales &amp; Ad Budget</div>
+          <div class="biz-desc">GTM v17 &amp; <span class="mono">ONE_PER_CLICK</span> eliminated cross-page &amp; repeat-click inflation; pausing 05:00 &amp; 12:00 HKT stops high-CPA waste (HK$97–$131/lead) and focuses spend on peak hours.</div>
+        </div>
+      `;
+
+      // 0B. 2x2 Competitive Market Positioning Matrix (SVG: Authority DR vs HK Organic Traffic)
+      const mbMall = comps.find(c => c.domain === "multi-byte.com") || { dr: 39, org_traffic: 10, org_keywords: 3 };
+      const mbMain = comps.find(c => c.domain === "multibyte.com") || { dr: 31, org_traffic: 17, org_keywords: 38 };
+      const birdie = comps.find(c => c.domain === "birdie.com.hk") || { dr: 40, org_traffic: 4588, org_keywords: 544 };
+      const club = comps.find(c => c.domain === "clubsim.com.hk") || { dr: 45, org_traffic: 6904, org_keywords: 496 };
+      const valgb = comps.find(c => c.domain === "valuegb.com") || { dr: 33, org_traffic: 647, org_keywords: 90 };
+
+      const mapX = dr => 68 + ((Math.max(25, Math.min(50, dr)) - 25) / 25) * 320;
+      const mapY = tr => 198 - (Math.sqrt(Math.max(0, Math.min(7500, tr))) / Math.sqrt(7500)) * 134;
+      const plotPts = [
+        { name: "#1 Club SIM", dr: club.dr, tr: club.org_traffic, col: "#1d63dc", r: 15, lx: 0, ly: 27, anchor: "middle" },
+        { name: "#2 Birdie 自由鳥", dr: birdie.dr, tr: birdie.org_traffic, col: "#0284c7", r: 13, lx: -18, ly: -4, anchor: "end" },
+        { name: "#3 ValueGB", dr: valgb.dr, tr: valgb.org_traffic, col: "#0d9488", r: 10, lx: -14, ly: -4, anchor: "end" },
+        { name: "#4 Multibyte (Now)", dr: mbMall.dr, tr: mbMall.org_traffic + mbMain.org_traffic, col: "#8b0e7b", r: 11, lx: 16, ly: -2, anchor: "start", client: true }
+      ];
+      const mbX = mapX(mbMall.dr);
+      const mbY = mapY(mbMall.org_traffic + mbMain.org_traffic);
+      const tgtY = mapY(1500);
+
+      document.getElementById("stratPosCard").innerHTML = `
+        <div class="sec-head" style="margin-bottom:8px;">
+          <div>
+            <h2>Market Position vs. HK Competitors</h2>
+            <p class="sub">Where Multibyte stands today (Rank #4) &amp; why we can climb to #3 → #2</p>
+          </div>
+          <span class="pill">Quantified Rank</span>
+        </div>
+        <svg class="pos-svg" viewBox="0 0 460 268" role="img" aria-label="Competitive Position Matrix">
+          <rect x="54" y="24" width="382" height="206" rx="8" fill="var(--subtle)" stroke="var(--border)" />
+          <!-- Quadrant Dividers -->
+          <line x1="228" y1="24" x2="228" y2="230" stroke="var(--border)" stroke-dasharray="4 4" />
+          <line x1="54" y1="127" x2="436" y2="127" stroke="var(--border)" stroke-dasharray="4 4" />
+          <!-- Quadrant Labels -->
+          <text x="64" y="40" fill="var(--muted)" font-size="9.5" font-weight="600">Niche Content Players</text>
+          <text x="426" y="40" text-anchor="end" fill="var(--success)" font-size="9.5" font-weight="700">MARKET LEADERS (High DR + Traffic)</text>
+          <text x="64" y="220" fill="var(--muted)" font-size="9.5" font-weight="600">Early Stage</text>
+          <text x="426" y="220" text-anchor="end" fill="var(--warning)" font-size="9.5" font-weight="700">UNDER-LEVERAGED AUTHORITY</text>
+          <!-- Growth Arrow from Multibyte Now -> 90-Day Target -->
+          <line x1="${mbX.toFixed(1)}" y1="${(mbY - 13).toFixed(1)}" x2="${mbX.toFixed(1)}" y2="${(tgtY + 8).toFixed(1)}" stroke="#15803d" stroke-width="2.4" stroke-dasharray="5 3" />
+          <polygon points="${mbX.toFixed(1)},${tgtY.toFixed(1)} ${(mbX - 5).toFixed(1)},${(tgtY + 9).toFixed(1)} ${(mbX + 5).toFixed(1)},${(tgtY + 9).toFixed(1)}" fill="#15803d" />
+          <text x="${(mbX + 10).toFixed(1)}" y="${((mbY + tgtY) / 2 - 2).toFixed(1)}" text-anchor="start" fill="var(--success)" font-size="10" font-weight="700">90-Day Climb</text>
+          <!-- Competitor & Client Bubbles -->
+          ${plotPts.map(pt => {
+            const x = mapX(pt.dr);
+            const y = mapY(pt.tr);
+            return `
+              <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${pt.r}" fill="${pt.col}" fill-opacity="${pt.client ? "0.94" : "0.80"}" stroke="#ffffff" stroke-width="2" />
+              <text x="${(x + pt.lx).toFixed(1)}" y="${(y + pt.ly).toFixed(1)}" text-anchor="${pt.anchor}" fill="var(--fg)" font-size="10.5" font-weight="700">${pt.name}</text>
+              <text x="${(x + pt.lx).toFixed(1)}" y="${(y + pt.ly + 12).toFixed(1)}" text-anchor="${pt.anchor}" fill="var(--muted)" font-size="9.5">DR ${pt.dr.toFixed(0)} · ${pt.tr.toLocaleString()}/mo</text>
+            `;
+          }).join("")}
+          <!-- Axes Titles -->
+          <text x="245" y="254" text-anchor="middle" fill="var(--muted)" font-size="11" font-weight="700">Domain Authority (Ahrefs DR: 25 → 50)</text>
+          <text x="18" y="127" text-anchor="middle" fill="var(--muted)" font-size="11" font-weight="700" transform="rotate(-90 18 127)">Monthly HK Free Traffic</text>
+        </svg>
+        <div class="note-box" style="margin-top:8px;">
+          <strong style="color:var(--fg);">Executive Readout:</strong> Multibyte already sits on the <strong>right side</strong> (DR 39 ≈ Birdie DR 40). We do <em>not</em> need years of link building — publishing targeted HK plan pages moves us straight up into Rank #3 → #2.
+        </div>
+      `;
+
+      // 0C. Quantifiable Keyword Ranking Gap & Value Table
+      document.getElementById("stratRankGapCard").innerHTML = `
+        <div class="sec-head">
+          <div>
+            <h2>Quantifiable Keyword Ranking Gap (HK Google)</h2>
+            <p class="sub">Exact rank gap vs. rivals &amp; estimated monthly free clicks when we reach Top 3–5</p>
+          </div>
+          <span class="pill pill-win">Measurable KPI</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>HK High-Intent Keyword</th>
+                <th class="r">Vol/mo</th>
+                <th class="c">Rival Rank</th>
+                <th class="c">MB Now</th>
+                <th class="c">90d Goal</th>
+                <th class="r">Est. Free Clicks</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${opps.slice(0, 7).map(o => {
+                const goal = o.kd <= 15 ? "Top 3" : "Top 5";
+                const estClicks = Math.round(o.volume * (o.kd <= 15 ? 0.14 : 0.07));
+                return `
+                  <tr>
+                    <td style="font-weight:700;">${o.keyword} <span class="pill" style="margin-left:4px;">KD ${o.kd}</span></td>
+                    <td class="r num" style="font-weight:600;">${o.volume.toLocaleString()}</td>
+                    <td class="c"><span class="mono" style="font-size:11.5px;">${o.competitor.replace(".com.hk","").replace(".com","")}</span> <span class="pill">#${o.comp_pos}</span></td>
+                    <td class="c"><span class="pill pill-paused">&gt;#20</span></td>
+                    <td class="c"><span class="pill pill-win">${goal}</span></td>
+                    <td class="r num" style="font-weight:700;color:var(--success);">+${estClicks}/mo</td>
+                  </tr>
+                `;
+              }).join("")}
+            </tbody>
+          </table>
+        </div>
+        <div class="note-box">
+          <strong style="color:var(--fg);">How We Track Progress:</strong> Every month we measure exact Google HK rank movement (<span class="mono">&gt;#20 → Top 10 → Top 3</span>), Search Impression Share, and free click growth against Birdie, Club SIM &amp; ValueGB.
+        </div>
+      `;
+
+      // 1. Competitive Gap Analysis Matrix
+      const gaps = [
+        {
+          pillar: "Paid Search Precision (SEM)",
+          now: `4 intent Ad Groups, ${fmtHKD(s.cpa, 2)} CPA, ${s.search_is.toFixed(1)}% Search IS`,
+          rivals: "Birdie actively bids on 49 HK paid keywords across port-in & budget plans",
+          strategy: "Scale winning Exact Match port-in & physical SIM keywords; prune zero-lead spenders every 14 days",
+          target: "Blended CPA ≤ HK$55 · Search IS ≥ 50%"
+        },
+        {
+          pillar: "Landing Page Conversion (CRO)",
+          now: pA && pB ? `Page A ${fmtHKD(pA.cpa, 1)} CPA vs Page B ${fmtHKD(pB.cpa, 1)} CPA` : `${s.cvr.toFixed(2)}% CVR`,
+          rivals: "Fast 1-screen mobile checkout & instant port-in comparison tables",
+          strategy: "Shift 80%+ paid traffic to Page A; pause weak Page B RSA; simplify captcha/form confirmation",
+          target: "Blended CVR ≥ 5.5% · GA4 Engagement ≥ 70%"
+        },
+        {
+          pillar: "Organic Search Visibility (SEO)",
+          now: "DR 39 authority, but only 41 HK organic keywords (27 free visits/mo)",
+          rivals: "Birdie (4,588/mo) & Club SIM (6,904/mo) capture US$2,664/mo in free clicks",
+          strategy: "Publish 3 dedicated HK physical SIM & number port-in SEO guides targeting ultra-easy KD 1–17 terms",
+          target: "500+ free HK visits/mo within 90 days"
+        },
+        {
+          pillar: "Full-Funnel Lead Capture",
+          now: "~95% of engaged landing visitors leave without submitting on first visit",
+          rivals: "Multi-touch retargeting across Google Display & Meta (FB/IG)",
+          strategy: "Build GA4 audience of 60s+ hkNumber- readers & add low-cost retargeting in Phase 2",
+          target: "+15–20% incremental leads from warm traffic"
+        }
+      ];
+
+      document.getElementById("stratGapCard").innerHTML = `
+        <div class="sec-head">
+          <div>
+            <h2>Competitive Gap Analysis &amp; Winning Strategy</h2>
+            <p class="sub">Translating live Google Ads, GA4 &amp; Ahrefs data into clear management decisions · Prepared by ${preparedBy}</p>
+          </div>
+          <span class="pill" style="color:var(--primary);border-color:var(--primary);">Executive Strategy</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Growth Pillar</th>
+                <th>Where We Stand Today</th>
+                <th>HK Competitor Benchmark</th>
+                <th>Recommended Strategy</th>
+                <th>90-Day Target</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${gaps.map(g => `
+                <tr>
+                  <td style="font-weight:700;white-space:normal;min-width:155px;">${g.pillar}</td>
+                  <td style="white-space:normal;min-width:190px;color:var(--muted);">${g.now}</td>
+                  <td style="white-space:normal;min-width:190px;color:var(--muted);">${g.rivals}</td>
+                  <td style="white-space:normal;min-width:230px;font-weight:600;color:var(--fg);">${g.strategy}</td>
+                  <td style="white-space:normal;min-width:155px;color:var(--success);font-weight:700;">${g.target}</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+
+      // 2. 30 / 60 / 90-Day Action Plan & Roadmap
+      document.getElementById("stratRoadmapCard").innerHTML = `
+        <div class="sec-head">
+          <div>
+            <h2>30 / 60 / 90-Day Action Plan &amp; Execution Roadmap</h2>
+            <p class="sub">Concrete next steps, ownership, and expected business impact</p>
+          </div>
+        </div>
+        <div class="phase-grid">
+          <div class="phase-card">
+            <span class="phase-badge pb-1">Phase 1 · Immediate (Weeks 1–2)</span>
+            <h3>Quick ROI Wins &amp; Tracking Polish</h3>
+            <ul class="phase-ul">
+              <li><strong>Shift Traffic to Page A:</strong> Route 80%+ of clicks to winning <span class="mono">hkNumber-A.html</span> (expected -20% to -30% blended CPA). <em>[Owner: ${preparedBy}]</em></li>
+              <li><strong>14-Day New Ad Group Audit:</strong> Review the 3 new Exact Match groups &amp; 19 added HK keywords; pause zero-lead spenders &amp; boost winners. <em>[Owner: ${preparedBy}]</em></li>
+              <li><strong>100% True-Lead Signal:</strong> Add 1-line <span class="mono">dataLayer.push</span> on backend form success so invalid captcha clicks never count. <em>[Owner: MB IT + ${preparedBy}]</em></li>
+            </ul>
+          </div>
+          <div class="phase-card">
+            <span class="phase-badge pb-2">Phase 2 · Growth (Days 30–60)</span>
+            <h3>Capture Free SEO Traffic &amp; Smart Bidding</h3>
+            <ul class="phase-ul">
+              <li><strong>Launch 3 HK SEO Landing Pages:</strong> Target ultra-easy KD 1–17 terms (<span class="mono">攜號轉台</span>, <span class="mono">電話plan</span>, <span class="mono">長者電話卡</span>) on <span class="mono">multi-byte.com</span> (DR 39). <em>[Owner: Joint]</em></li>
+              <li><strong>Test Capped Portfolio Target CPA:</strong> Once 30+ clean <span class="mono">ONE_PER_CLICK</span> leads accumulate, test Target CPA <em>with strict HK$3.00–$3.50 CPC cap</em>. <em>[Owner: ${preparedBy}]</em></li>
+              <li><strong>Warm-Visitor Remarketing:</strong> Re-engage non-converting <span class="mono">hkNumber-</span> 60s+ readers via GA4 audience sync. <em>[Owner: ${preparedBy}]</em></li>
+            </ul>
+          </div>
+          <div class="phase-card">
+            <span class="phase-badge pb-3">Phase 3 · Scale (Days 60–90)</span>
+            <h3>Multi-Channel Expansion &amp; Budget Scaling</h3>
+            <ul class="phase-ul">
+              <li><strong>Connect Meta Ads &amp; Search Console:</strong> Unify Google Ads + Meta + Organic Rankings into one blended-CPA executive view. <em>[Owner: ${preparedBy}]</em></li>
+              <li><strong>Controlled Budget Scaling:</strong> Increase daily budget from HK$300 → HK$400–$450 <em>only when blended CPA holds ≤ HK$55</em> for 2 consecutive cycles. <em>[Owner: Management Approval]</em></li>
+              <li><strong>Quarterly Competitive Re-Scan:</strong> Refresh Ahrefs HK competitor radar to defend top-converting search terms. <em>[Owner: ${preparedBy}]</em></li>
+            </ul>
+          </div>
+        </div>
+      `;
+
+      // 3. Recommended Keyword Expansion Plan (Paid SEM + Free SEO)
+      const semNextWave = [
+        { kw: "[攜號轉台 優惠]", group: "AG_Core_Mobile_Plan", why: "High buyer intent; compares directly against HK$48 plan offer" },
+        { kw: "[香港 實體 sim 卡]", group: "AG_HK_SIM_Card", why: "Explicitly matches Multibyte's physical SIM product (filters out eSIM)" },
+        { kw: "[平價 上台 電話卡]", group: "AG_Senior_Budget_Plan", why: "Targets price-sensitive HK users looking for sub-HK$50 plans" },
+        { kw: "[免行政費 月費計劃]", group: "AG_Core_Mobile_Plan", why: "Highlights HK$18 admin fee waiver unique selling point" },
+        { kw: "[birdie 轉台] / [club sim 轉台]", group: "AG_Competitor_Switch", why: "Captures switchers actively leaving rivals (no trademarks in ad copy)" }
+      ];
+
+      document.getElementById("stratKwCards").innerHTML = `
+        <div class="card">
+          <div class="sec-head">
+            <div>
+              <h2>Paid SEM Keyword Expansion Queue</h2>
+              <p class="sub">Next-wave Exact Match candidates (in addition to 19 newly deployed HK terms)</p>
+            </div>
+            <span class="pill" style="color:var(--primary);border-color:var(--primary);">Google Ads</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Recommended Keyword</th><th>Target Group</th><th>Strategic Rationale</th></tr>
+              </thead>
+              <tbody>
+                ${semNextWave.map(k => `
+                  <tr>
+                    <td class="mono" style="font-weight:700;">${k.kw}</td>
+                    <td><span class="pill">${k.group}</span></td>
+                    <td style="white-space:normal;min-width:200px;color:var(--muted);">${k.why}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="sec-head">
+            <div>
+              <h2>Priority Free-SEO Keyword Targets</h2>
+              <p class="sub">Low-difficulty HK terms to close the organic gap against Birdie &amp; Club SIM</p>
+            </div>
+            <span class="pill pill-win">KD 1–17 Quick Wins</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>HK Keyword</th><th class="r">Vol/mo</th><th class="c">KD</th><th>Action</th></tr>
+              </thead>
+              <tbody>
+                ${opps.slice(0, 6).map(o => `
+                  <tr>
+                    <td style="font-weight:700;">${o.keyword}</td>
+                    <td class="r num" style="font-weight:700;">${o.volume.toLocaleString()}</td>
+                    <td class="c num"><span class="pill" style="color:${o.kd <= 15 ? "var(--success)" : "var(--warning)"};border-color:${o.kd <= 15 ? "var(--success)" : "var(--warning)"};">${o.kd}</span></td>
+                    <td style="white-space:normal;color:var(--muted);">${o.kd <= 15 ? "Fast-win SEO page (DR 39 can rank Top 5)" : "Supporting FAQ / comparison section"}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+
+      // 4. KPI Targets & Evaluation Cadence
+      document.getElementById("stratCadenceCard").innerHTML = `
+        <div class="sec-head">
+          <div>
+            <h2>KPI Success Targets &amp; Evaluation Cadence</h2>
+            <p class="sub">How we measure performance and how often management reviews progress</p>
+          </div>
+        </div>
+        <div class="target-strip num">
+          <div class="target-box"><div class="target-lbl">Target Cost / Lead</div><div class="target-val">≤ HK$55</div><div class="target-sub">Now ${fmtHKD(s.cpa, 2)}</div></div>
+          <div class="target-box"><div class="target-lbl">Monthly Lead Goal</div><div class="target-val">150+ / mo</div><div class="target-sub">Within HK$9.3k cap</div></div>
+          <div class="target-box"><div class="target-lbl">Target Click CVR</div><div class="target-val">≥ 5.5%</div><div class="target-sub">Now ${s.cvr.toFixed(2)}%</div></div>
+          <div class="target-box"><div class="target-lbl">GA4 Engagement</div><div class="target-val">≥ 70%</div><div class="target-sub">Page A at 70.2%</div></div>
+          <div class="target-box"><div class="target-lbl">90-Day SEO Growth</div><div class="target-val">500+ visits</div><div class="target-sub">Free HK organic</div></div>
+        </div>
+        <div class="cadence-grid">
+          <div class="cadence-card">
+            <div class="cadence-freq">Hourly · Automated</div>
+            <div class="cadence-title">Live Health Sync</div>
+            <div class="cadence-desc">Auto-refreshes Google Ads &amp; GA4 every hour. Tracks daily budget pacing (HK$300 cap) and catches sudden CPA spikes or zero-lead drops immediately.</div>
+          </div>
+          <div class="cadence-card">
+            <div class="cadence-freq">Weekly · Every Monday</div>
+            <div class="cadence-title">Search Hygiene Check</div>
+            <div class="cadence-desc">15-minute audit of Search Terms (add negative keywords to stop waste), verify Ad Approval status, and check Page A vs Page B CPA gap.</div>
+          </div>
+          <div class="cadence-card">
+            <div class="cadence-freq">Bi-Weekly · Every 14 Days</div>
+            <div class="cadence-title">Optimization Sprint</div>
+            <div class="cadence-desc">Evaluate Exact Match Ad Groups, promote high-CVR search terms, pause high-CPA keywords/RSAs, and review GA4 engagement drop-off.</div>
+          </div>
+          <div class="cadence-card">
+            <div class="cadence-freq">Monthly · 1st Working Day</div>
+            <div class="cadence-title">Executive Board Review</div>
+            <div class="cadence-desc">Full MoM executive scorecard vs KPI targets, Ahrefs competitor movement check, and sign-off on next 30-day budget &amp; strategy priorities.</div>
+          </div>
+        </div>
+      `;
+    }
+
     function renderAll() {
       document.querySelectorAll("#periodTabs .btn").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.period === currentPeriod);
@@ -1537,6 +2036,8 @@
       renderExecFunnel();
       renderExecDonuts();
       renderExecBars();
+      renderExecDiagnosis();
+      renderStrategyTab();
       renderSemKPIs();
       renderAdGroups();
       renderKeywords();
