@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Live SEM Performance Dashboard</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --fg: #0f172a;
+      --muted: #64748b;
+      --subtle: #f8fafc;
+      --navy: #0f2744;
+      --primary: #1d63dc;
+      --primary-fg: #ffffff;
+      --teal: #0d9488;
+      --success: #15803d;
+      --warning: #b45309;
+      --error: #dc2626;
+      --bar: #2563eb;
+      --line: #0d9488;
+      --dev1: #1d63dc;
+      --dev2: #0d9488;
+      --dev3: #94a3b8;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    html.dark {
+      --bg: #0b1220;
+      --card: #111c2e;
+      --border: #1e293b;
+      --fg: #f1f5f9;
+      --muted: #94a3b8;
+      --subtle: #162236;
+      --navy: #e2e8f0;
+      --primary: #3b82f6;
+      --primary-fg: #ffffff;
+      --teal: #14b8a6;
+      --success: #4ade80;
+      --warning: #fbbf24;
+      --error: #f87171;
+      --bar: #3b82f6;
+      --line: #2dd4bf;
+      --dev1: #3b82f6;
+      --dev2: #2dd4bf;
+      --dev3: #64748b;
+      --shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang HK", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 1260px; margin: 0 auto; padding: 20px 16px 32px; display: flex; flex-direction: column; gap: 18px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      padding: 18px 20px;
+      min-width: 0;
+    }
+    .header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px;
+      border: 1px solid var(--border); color: var(--muted); background: var(--subtle);
+    }
+    .badge-live { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; display: inline-block; }
+    h1 { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; color: var(--fg); }
+    h2 { margin: 0; font-size: 14.5px; font-weight: 700; color: var(--fg); }
+    .sub { margin: 4px 0 0; font-size: 12.5px; color: var(--muted); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .num { font-variant-numeric: tabular-nums; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .tabs { display: flex; gap: 6px; overflow-x: auto; max-width: 100%; padding-bottom: 2px; }
+    .btn {
+      font-size: 12.5px; font-weight: 600; padding: 7px 12px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--card); color: var(--fg);
+      cursor: pointer; white-space: nowrap; transition: all 0.15s ease;
+    }
+    .btn:hover { border-color: var(--primary); }
+    .btn.active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); }
+    .btn-ghost { background: var(--subtle); color: var(--muted); }
+    .pacing-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; font-size: 12.5px; }
+    .pacing-track { width: 100%; height: 10px; border-radius: 999px; background: var(--border); position: relative; overflow: hidden; margin: 10px 0 8px; }
+    .pacing-fill { height: 100%; border-radius: 999px; background: var(--primary); transition: width 0.35s ease; }
+    .pacing-mark { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--fg); opacity: 0.7; }
+    .pacing-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--muted); }
+    .kpi-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 1120px) { .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 640px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .kpi { padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; }
+    .kpi-lbl { font-size: 12px; font-weight: 600; color: var(--muted); }
+    .kpi-val { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; color: var(--fg); }
+    .kpi-delta { font-size: 12px; }
+    .kpi-note { font-size: 12px; color: var(--muted); }
+    .grid-2-1 { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; }
+    .grid-5-7 { display: grid; grid-template-columns: 5fr 7fr; gap: 16px; }
+    @media (max-width: 980px) {
+      .grid-2-1, .grid-5-7 { grid-template-columns: 1fr; }
+    }
+    .sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .legend { display: flex; gap: 14px; font-size: 12px; color: var(--muted); align-items: center; }
+    .leg-item { display: inline-flex; align-items: center; gap: 6px; }
+    .leg-sq { width: 10px; height: 10px; border-radius: 2px; background: var(--bar); display: inline-block; }
+    .leg-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--line); display: inline-block; }
+    .chart-box { position: relative; width: 100%; }
+    canvas#dailyChart { width: 100%; height: 275px; display: block; }
+    .tooltip {
+      position: absolute; pointer-events: none; z-index: 20;
+      background: var(--card); border: 1px solid var(--border); border-radius: 8px;
+      padding: 8px 11px; box-shadow: 0 6px 18px rgba(0,0,0,0.14);
+      font-size: 12px; line-height: 1.5; display: none; min-width: 155px;
+    }
+    .dev-list { display: flex; flex-direction: column; gap: 16px; margin-top: 8px; }
+    .dev-row-top { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 5px; gap: 8px; }
+    .dev-bar-bg { width: 100%; height: 9px; border-radius: 999px; background: var(--border); overflow: hidden; }
+    .dev-bar-fill { height: 100%; border-radius: 999px; }
+    .dev-row-bot { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th { text-align: left; font-weight: 600; color: var(--muted); padding: 8px 8px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    td { padding: 9px 8px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    tr:last-child td { border-bottom: none; }
+    .r { text-align: right; }
+    .c { text-align: center; }
+    .pill { display: inline-block; padding: 2px 7px; border-radius: 6px; font-size: 11.5px; font-weight: 600; background: var(--subtle); border: 1px solid var(--border); color: var(--muted); }
+    .pill-new { color: var(--primary); border-color: var(--primary); background: transparent; margin-left: 6px; font-size: 11px; }
+    .search {
+      padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--subtle); color: var(--fg); font-size: 12.5px; width: 185px; outline: none;
+    }
+    .search:focus { border-color: var(--primary); }
+    .note-box { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 12px; color: var(--muted); }
+    footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--muted); padding: 2px 4px; }
+    .loading { text-align: center; padding: 60px 20px; color: var(--muted); font-size: 14px; }
+
+    /* Passcode Lock Screen */
+    .gate-wrap {
+      min-height: calc(100vh - 48px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 12px;
+    }
+    .gate-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+      padding: 28px 26px 24px;
+    }
+    .gate-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+    .gate-icon {
+      width: 42px; height: 42px; border-radius: 11px;
+      background: rgba(29, 99, 220, 0.1); color: var(--primary);
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .gate-title { margin: 0 0 4px; font-size: 19px; font-weight: 700; letter-spacing: -0.02em; color: var(--fg); }
+    .gate-sub { margin: 0 0 20px; font-size: 13px; color: var(--muted); }
+    .gate-field { position: relative; margin-bottom: 12px; }
+    .gate-input {
+      width: 100%; padding: 11px 58px 11px 13px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--subtle); color: var(--fg);
+      font-size: 14.5px; outline: none; transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .gate-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(29, 99, 220, 0.14); }
+    .gate-toggle {
+      position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+      border: none; background: transparent; color: var(--muted); font-size: 12px; font-weight: 600;
+      cursor: pointer; padding: 4px 6px; border-radius: 6px;
+    }
+    .gate-toggle:hover { color: var(--fg); }
+    .gate-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; font-size: 12.5px; color: var(--muted); }
+    .gate-check { display: inline-flex; align-items: center; gap: 7px; cursor: pointer; user-select: none; }
+    .gate-check input { width: 15px; height: 15px; accent-color: var(--primary); cursor: pointer; }
+    .gate-btn {
+      width: 100%; padding: 11px 16px; border-radius: 10px; border: none;
+      background: var(--primary); color: var(--primary-fg); font-size: 14px; font-weight: 600;
+      cursor: pointer; transition: opacity 0.15s ease, transform 0.1s ease;
+    }
+    .gate-btn:hover { opacity: 0.93; }
+    .gate-btn:disabled { opacity: 0.6; cursor: wait; }
+    .gate-err {
+      min-height: 20px; margin-top: 10px; font-size: 12.5px; font-weight: 600;
+      color: var(--error); text-align: center;
+    }
+    .gate-foot {
+      margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border);
+      font-size: 11.5px; color: var(--muted); text-align: center;
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+    .shake { animation: shake 0.32s ease; }
+
+    @media print {
+      .controls, .search { display: none !important; }
+      body { background: #fff; }
+      .card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div id="app" class="wrap">
+    <div class="loading">Loading encrypted dashboard...</div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "mb_sem_dash_pass_v1";
+    const THEME_KEY = "mb_sem_dash_theme_v1";
+    let ENC_PAYLOAD = null;
+    let DATA = null;
+    let currentPeriod = "mtd";
+    let kwQuery = "";
+    let chartMeta = [];
+    let resizeBound = false;
+
+    if (localStorage.getItem(THEME_KEY) === "dark") {
+      document.documentElement.classList.add("dark");
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle("dark");
+      localStorage.setItem(THEME_KEY, isDark ? "dark" : "light");
+      if (DATA) drawChart();
+    }
+
+    function fmtHKD(n, dec = 0) {
+      return "HK$" + Number(n || 0).toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+    }
+
+    function deltaHTML(cur, prev, invertGood = false, isPP = false) {
+      const lbl = (DATA.compare_labels && DATA.compare_labels[currentPeriod]) || "";
+      if (prev === null || prev === undefined || prev === 0) {
+        return `<span style="color:var(--muted)">${lbl}</span>`;
+      }
+      const diff = isPP ? (cur - prev) : ((cur - prev) / prev * 100);
+      const isGood = invertGood ? diff <= 0 : diff >= 0;
+      const col = isGood ? "var(--success)" : "var(--error)";
+      const sign = diff >= 0 ? "+" : "";
+      const txt = isPP ? `${sign}${diff.toFixed(2)} pp` : `${sign}${diff.toFixed(1)}%`;
+      return `<strong class="num" style="color:${col}">${txt}</strong> <span style="color:var(--muted)">${lbl}</span>`;
+    }
+
+    function buildShell() {
+      const periodKeys = Object.keys(DATA.periods);
+      document.getElementById("app").innerHTML = `
+        <header class="card header">
+          <div>
+            <div class="badges">
+              <span class="badge badge-live"><span class="dot"></span>Google Ads · Auto-Synced</span>
+              <span class="badge">Meta Ads · Ready</span>
+              <span class="badge">GA4 · Ready</span>
+            </div>
+            <h1>HK$48 Mobile Plan — Live SEM Dashboard</h1>
+            <p class="sub">
+              Account <span class="mono" style="color:var(--fg);font-weight:600;">${DATA.account_id}</span> ·
+              Campaign <span class="mono">${DATA.campaign}</span> ·
+              Updated: <strong style="color:var(--fg);">${DATA.updated_at}</strong>
+            </p>
+          </div>
+          <div class="controls">
+            <div class="tabs" id="periodTabs">
+              ${periodKeys.map(k => `<button class="btn" data-period="${k}">${DATA.periods[k].label}</button>`).join("")}
+            </div>
+            <button class="btn btn-ghost" id="themeBtn" title="Toggle Light/Dark">Theme</button>
+            <button class="btn btn-ghost" onclick="window.print()" title="Print / Save PDF">PDF</button>
+            <button class="btn btn-ghost" id="lockBtn" title="Lock Dashboard">Lock</button>
+          </div>
+        </header>
+
+        <section class="card" id="pacingSec"></section>
+        <section class="kpi-grid" id="kpiGrid"></section>
+
+        <section class="grid-2-1">
+          <div class="card">
+            <div class="sec-head">
+              <div>
+                <h2>Daily Spend vs. Conversions</h2>
+                <p class="sub" id="chartSub"></p>
+              </div>
+              <div class="legend">
+                <span class="leg-item"><span class="leg-sq"></span>Spend (HKD)</span>
+                <span class="leg-item"><span class="leg-dot"></span>Leads (Conv.)</span>
+              </div>
+            </div>
+            <div class="chart-box">
+              <canvas id="dailyChart"></canvas>
+              <div id="chartTip" class="tooltip"></div>
+            </div>
+          </div>
+          <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
+            <div>
+              <h2>Device Performance Split</h2>
+              <p class="sub">Spend share, CVR &amp; CPA by device</p>
+              <div class="dev-list" id="devList"></div>
+            </div>
+            <div class="note-box">
+              <strong style="color:var(--fg);">Auto-Sync:</strong> Refreshed hourly via Google Ads API v26. Conversion counting set to <span class="mono">ONE_PER_CLICK</span>.
+            </div>
+          </div>
+        </section>
+
+        <section class="grid-5-7">
+          <div class="card">
+            <div class="sec-head">
+              <div>
+                <h2>Ad Group Breakdown</h2>
+                <p class="sub">Active campaign structure</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Ad Group</th>
+                    <th class="r">Clicks</th>
+                    <th class="r">Spend</th>
+                    <th class="r">Leads</th>
+                    <th class="r">CPA</th>
+                  </tr>
+                </thead>
+                <tbody id="agBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="sec-head">
+              <div>
+                <h2>Top Keywords by Spend</h2>
+                <p class="sub">Quality Score &amp; lead efficiency</p>
+              </div>
+              <input id="kwSearch" class="search" type="text" placeholder="Filter keyword..." />
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Keyword</th>
+                    <th class="c">Match</th>
+                    <th class="c">QS</th>
+                    <th class="r">Clicks</th>
+                    <th class="r">Spend</th>
+                    <th class="r">Leads</th>
+                    <th class="r">CPA</th>
+                  </tr>
+                </thead>
+                <tbody id="kwBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <footer>
+          <span>Data Source: Google Ads API v26 (Account ${DATA.account_id} · HKD)</span>
+          <span>Auto-updated hourly via GitHub Actions</span>
+        </footer>
+      `;
+
+      document.querySelectorAll("#periodTabs .btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          currentPeriod = btn.dataset.period;
+          renderAll();
+        });
+      });
+      document.getElementById("kwSearch").addEventListener("input", e => {
+        kwQuery = e.target.value;
+        renderKeywords();
+      });
+      document.getElementById("themeBtn").addEventListener("click", toggleTheme);
+      document.getElementById("lockBtn").addEventListener("click", lockDashboard);
+
+      const canvasEl = document.getElementById("dailyChart");
+      const tipEl = document.getElementById("chartTip");
+      canvasEl.addEventListener("mousemove", e => {
+        const rect = canvasEl.getBoundingClientRect();
+        const mx = e.clientX - rect.left;
+        const hit = chartMeta.find(m => Math.abs(mx - m.x) <= m.bw / 2);
+        if (!hit) { tipEl.style.display = "none"; return; }
+        const r = hit.row;
+        const cpa = r.conversions > 0 ? fmtHKD(r.cost / r.conversions, 1) : "—";
+        tipEl.innerHTML = `
+          <div style="font-weight:700;margin-bottom:2px;">${r.date}</div>
+          <div>Spend: <strong class="mono">${fmtHKD(r.cost, 2)}</strong></div>
+          <div>Leads: <strong class="mono">${r.conversions.toFixed(1)}</strong> · Clicks: ${r.clicks}</div>
+          <div>Daily CPA: <strong class="mono">${cpa}</strong></div>
+        `;
+        tipEl.style.display = "block";
+        tipEl.style.left = Math.min(rect.width - 170, Math.max(8, hit.x + 12)) + "px";
+        tipEl.style.top = "12px";
+      });
+      canvasEl.addEventListener("mouseleave", () => { tipEl.style.display = "none"; });
+    }
+
+    function renderPacing() {
+      const p = DATA.periods[currentPeriod];
+      const target = DATA.daily_budget * p.days_in_month;
+      const pctSpend = Math.min(100, target ? (p.summary.cost / target * 100) : 0);
+      const pctTime = p.days_in_month ? (p.days_elapsed / p.days_in_month * 100) : 100;
+      const avg = p.days_elapsed ? (p.summary.cost / p.days_elapsed) : 0;
+      const proj = avg * p.days_in_month;
+      const diff = pctSpend - pctTime;
+      const status = Math.abs(diff) <= 5
+        ? `<span class="pill" style="color:var(--success);border-color:var(--success);">On Track</span>`
+        : (diff < -5
+          ? `<span class="pill" style="color:var(--warning);border-color:var(--warning);">Under-Pacing</span>`
+          : `<span class="pill" style="color:var(--error);border-color:var(--error);">Over-Pacing</span>`);
+
+      document.getElementById("pacingSec").innerHTML = `
+        <div class="pacing-top">
+          <div style="font-weight:700;display:flex;align-items:center;gap:8px;">Budget Pacing ${status}</div>
+          <div class="mono num" style="color:var(--muted);">${fmtHKD(p.summary.cost, 0)} / ${fmtHKD(target, 0)} (${pctSpend.toFixed(1)}%)</div>
+        </div>
+        <div class="pacing-track">
+          <div class="pacing-fill" style="width:${pctSpend.toFixed(1)}%;"></div>
+          <div class="pacing-mark" style="left:${Math.min(99.5, pctTime).toFixed(1)}%;" title="Elapsed time %"></div>
+        </div>
+        <div class="pacing-foot">
+          <span>Daily Avg: <strong style="color:var(--fg);">${fmtHKD(avg, 1)}</strong> vs HK$${DATA.daily_budget}/day cap</span>
+          <span>${currentPeriod === "mtd"
+            ? `Projected Full Month: <strong style="color:var(--fg);">${fmtHKD(proj, 0)}</strong> (~${Math.round((p.summary.conversions / Math.max(1, p.days_elapsed)) * p.days_in_month)} leads)`
+            : `Period: ${p.range}`}</span>
+        </div>
+      `;
+    }
+
+    function renderKPIs() {
+      const p = DATA.periods[currentPeriod];
+      const s = p.summary;
+      const b = DATA.baselines[currentPeriod];
+      const dLen = Math.max(1, p.daily.length);
+      const cards = [
+        { lbl: "Total Spend", val: fmtHKD(s.cost, 0), d: deltaHTML(s.cost, b?.cost, false, false), note: `Avg CPC ${fmtHKD(s.cpc, 2)}` },
+        { lbl: "Leads (Conv.)", val: s.conversions.toFixed(1), d: deltaHTML(s.conversions, b?.conversions, false, false), note: `${(s.conversions / dLen).toFixed(2)} / day` },
+        { lbl: "Cost / Lead", val: fmtHKD(s.cpa, 2), d: deltaHTML(s.cpa, b?.cpa, true, false), note: "Core $48 Plan" },
+        { lbl: "Conv. Rate", val: s.cvr.toFixed(2) + "%", d: deltaHTML(s.cvr, b?.cvr, false, true), note: `${s.clicks.toLocaleString()} clicks` },
+        { lbl: "CTR", val: s.ctr.toFixed(2) + "%", d: deltaHTML(s.ctr, b?.ctr, false, true), note: `${s.impressions.toLocaleString()} impr.` },
+        { lbl: "Search Impr. Share", val: s.search_is.toFixed(1) + "%", d: deltaHTML(s.search_is, b?.search_is, false, true), note: "HK$3.00 CPC cap" }
+      ];
+      document.getElementById("kpiGrid").innerHTML = cards.map(c => `
+        <div class="card kpi">
+          <div class="kpi-lbl">${c.lbl}</div>
+          <div class="kpi-val num">${c.val}</div>
+          <div class="kpi-delta">${c.d}</div>
+          <div class="kpi-note">${c.note}</div>
+        </div>
+      `).join("");
+    }
+
+    function renderAdGroups() {
+      const ags = DATA.periods[currentPeriod].ad_groups;
+      document.getElementById("agBody").innerHTML = ags.map(a => {
+        const cpa = a.conversions > 0 ? fmtHKD(a.cost / a.conversions, 2) : (a.clicks > 0 ? "Learning" : "—");
+        const isNew = a.name !== "AG_Core_Mobile_Plan";
+        return `
+          <tr>
+            <td style="font-weight:600;">${a.name}${isNew ? '<span class="pill pill-new">NEW</span>' : ''}</td>
+            <td class="r num">${a.clicks.toLocaleString()}</td>
+            <td class="r num">${fmtHKD(a.cost, 0)}</td>
+            <td class="r num" style="font-weight:700;">${a.conversions.toFixed(1)}</td>
+            <td class="r num" style="font-weight:700;">${cpa}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function renderKeywords() {
+      const kws = DATA.periods[currentPeriod].keywords.filter(k =>
+        !kwQuery || k.text.toLowerCase().includes(kwQuery.toLowerCase())
+      );
+      if (!kws.length) {
+        document.getElementById("kwBody").innerHTML = `<tr><td colspan="7" class="c" style="padding:24px;color:var(--muted);">No matching keywords</td></tr>`;
+        return;
+      }
+      document.getElementById("kwBody").innerHTML = kws.map(k => {
+        const cpaV = k.conversions > 0 ? k.cost / k.conversions : null;
+        const cpaT = cpaV !== null ? fmtHKD(cpaV, 1) : "0 leads";
+        const cpaC = cpaV === null ? "var(--error)" : (cpaV <= 45 ? "var(--success)" : (cpaV > 85 ? "var(--error)" : "var(--fg)"));
+        const qsC = !k.qs ? "var(--muted)" : (k.qs <= 4 ? "var(--error)" : (k.qs <= 6 ? "var(--warning)" : "var(--success)"));
+        return `
+          <tr>
+            <td style="font-weight:600;">${k.text}</td>
+            <td class="c"><span class="pill">${k.match.slice(0, 3)}</span></td>
+            <td class="c num" style="font-weight:700;color:${qsC};">${k.qs ?? "—"}</td>
+            <td class="r num">${k.clicks}</td>
+            <td class="r num">${fmtHKD(k.cost, 0)}</td>
+            <td class="r num" style="font-weight:700;">${k.conversions.toFixed(1)}</td>
+            <td class="r num" style="font-weight:700;color:${cpaC};">${cpaT}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function renderDevices() {
+      const devs = DATA.periods[currentPeriod].devices;
+      const tot = devs.reduce((s, x) => s + x.cost, 0) || 1;
+      const names = { MOBILE: "Mobile", DESKTOP: "Desktop", TABLET: "Tablet" };
+      const cols = { MOBILE: "var(--dev1)", DESKTOP: "var(--dev2)", TABLET: "var(--dev3)" };
+      document.getElementById("devList").innerHTML = devs.map(d => {
+        const share = d.cost / tot * 100;
+        const cvr = d.clicks ? (d.conversions / d.clicks * 100) : 0;
+        const cpa = d.conversions > 0 ? fmtHKD(d.cost / d.conversions, 2) : "—";
+        return `
+          <div>
+            <div class="dev-row-top">
+              <strong>${names[d.device] || d.device} <span style="font-weight:400;color:var(--muted);">(${share.toFixed(1)}%)</span></strong>
+              <span class="mono num" style="font-weight:600;">${fmtHKD(d.cost, 0)} · ${d.conversions.toFixed(1)} leads</span>
+            </div>
+            <div class="dev-bar-bg">
+              <div class="dev-bar-fill" style="width:${Math.max(2, share).toFixed(1)}%;background:${cols[d.device] || 'var(--primary)'};"></div>
+            </div>
+            <div class="dev-row-bot num">
+              <span>${d.clicks.toLocaleString()} clicks · CVR ${cvr.toFixed(2)}%</span>
+              <span>CPA: <strong style="color:var(--fg);">${cpa}</strong></span>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function cssVar(n) {
+      return getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+    }
+
+    function drawChart() {
+      const canvas = document.getElementById("dailyChart");
+      if (!canvas || !DATA) return;
+      const rect = canvas.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      const W = Math.max(300, rect.width);
+      const H = 275;
+      canvas.width = W * dpr;
+      canvas.height = H * dpr;
+      const ctx = canvas.getContext("2d");
+      ctx.scale(dpr, dpr);
+
+      const p = DATA.periods[currentPeriod];
+      const rows = p.daily;
+      document.getElementById("chartSub").textContent = p.range;
+
+      const cMuted = cssVar("--muted");
+      const cBorder = cssVar("--border");
+      const cBar = cssVar("--bar");
+      const cLine = cssVar("--line");
+
+      const padL = 52, padR = 36, padT = 16, padB = 34;
+      const cw = W - padL - padR;
+      const ch = H - padT - padB;
+      ctx.clearRect(0, 0, W, H);
+
+      if (!rows.length) return;
+      const maxCost = Math.max(350, ...rows.map(r => r.cost)) * 1.15;
+      const maxConv = Math.max(6, ...rows.map(r => r.conversions)) * 1.25;
+
+      ctx.font = "12px sans-serif";
+      ctx.lineWidth = 1;
+      for (let i = 0; i <= 4; i++) {
+        const y = padT + ch - (i / 4) * ch;
+        ctx.strokeStyle = cBorder;
+        ctx.beginPath();
+        ctx.moveTo(padL, y);
+        ctx.lineTo(W - padR, y);
+        ctx.stroke();
+
+        ctx.fillStyle = cMuted;
+        ctx.textAlign = "right";
+        ctx.fillText("$" + Math.round((i / 4) * maxCost), padL - 6, y + 4);
+        ctx.textAlign = "left";
+        ctx.fillText(Math.round((i / 4) * maxConv), W - padR + 7, y + 4);
+      }
+
+      const n = rows.length;
+      const stepX = cw / n;
+      const barW = Math.max(6, Math.min(28, stepX * 0.56));
+      chartMeta = [];
+
+      rows.forEach((r, i) => {
+        const cx = padL + i * stepX + stepX / 2;
+        const bh = (r.cost / maxCost) * ch;
+        ctx.fillStyle = cBar;
+        ctx.globalAlpha = 0.78;
+        ctx.beginPath();
+        if (ctx.roundRect) ctx.roundRect(cx - barW / 2, padT + ch - bh, barW, bh, [3, 3, 0, 0]);
+        else ctx.rect(cx - barW / 2, padT + ch - bh, barW, bh);
+        ctx.fill();
+        ctx.globalAlpha = 1;
+        chartMeta.push({ x: cx, bw: stepX, row: r });
+      });
+
+      ctx.strokeStyle = cLine;
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      rows.forEach((r, i) => {
+        const cx = padL + i * stepX + stepX / 2;
+        const cy = padT + ch - (r.conversions / maxConv) * ch;
+        if (i === 0) ctx.moveTo(cx, cy);
+        else ctx.lineTo(cx, cy);
+      });
+      ctx.stroke();
+
+      rows.forEach((r, i) => {
+        const cx = padL + i * stepX + stepX / 2;
+        const cy = padT + ch - (r.conversions / maxConv) * ch;
+        ctx.fillStyle = cLine;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 3.5, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      ctx.fillStyle = cMuted;
+      ctx.textAlign = "center";
+      const labelStep = n <= 8 ? 1 : Math.ceil(n / 7);
+      rows.forEach((r, i) => {
+        if (i % labelStep === 0 || i === n - 1) {
+          ctx.fillText(r.date.slice(5), padL + i * stepX + stepX / 2, H - 10);
+        }
+      });
+    }
+
+    function renderAll() {
+      document.querySelectorAll("#periodTabs .btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.period === currentPeriod);
+      });
+      renderPacing();
+      renderKPIs();
+      renderAdGroups();
+      renderKeywords();
+      renderDevices();
+      drawChart();
+    }
+
+    function b64ToBytes(b64) {
+      const bin = atob(b64);
+      const out = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+      return out;
+    }
+
+    async function decryptPayload(enc, passcode) {
+      if (!window.crypto || !window.crypto.subtle) {
+        throw new Error("HTTPS required for browser decryption.");
+      }
+      const keyMaterial = await crypto.subtle.importKey(
+        "raw",
+        new TextEncoder().encode(passcode),
+        "PBKDF2",
+        false,
+        ["deriveKey"]
+      );
+      const aesKey = await crypto.subtle.deriveKey(
+        {
+          name: "PBKDF2",
+          salt: b64ToBytes(enc.salt),
+          iterations: enc.iter || 310000,
+          hash: "SHA-256"
+        },
+        keyMaterial,
+        { name: "AES-GCM", length: 256 },
+        false,
+        ["decrypt"]
+      );
+      const plainBuf = await crypto.subtle.decrypt(
+        { name: "AES-GCM", iv: b64ToBytes(enc.iv) },
+        aesKey,
+        b64ToBytes(enc.ct)
+      );
+      return JSON.parse(new TextDecoder().decode(plainBuf));
+    }
+
+    function openDashboard(decrypted) {
+      DATA = decrypted;
+      document.title = "HK$48 Mobile Plan — Live SEM Dashboard";
+      buildShell();
+      renderAll();
+      if (!resizeBound) {
+        window.addEventListener("resize", drawChart);
+        resizeBound = true;
+      }
+    }
+
+    function lockDashboard() {
+      localStorage.removeItem(STORAGE_KEY);
+      sessionStorage.removeItem(STORAGE_KEY);
+      DATA = null;
+      kwQuery = "";
+      document.title = "Live SEM Performance Dashboard";
+      renderGate();
+    }
+
+    function renderGate(initialError = "") {
+      document.getElementById("app").innerHTML = `
+        <div class="gate-wrap">
+          <div class="gate-card" id="gateCard">
+            <div class="gate-top">
+              <div class="gate-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+              </div>
+              <button type="button" class="btn btn-ghost" id="gateThemeBtn" title="Toggle Light/Dark">Theme</button>
+            </div>
+            <h1 class="gate-title">Client Performance Dashboard</h1>
+            <p class="gate-sub">Enter passcode to decrypt live Google SEM metrics.</p>
+            <form id="gateForm" autocomplete="off">
+              <div class="gate-field">
+                <input id="gateInput" class="gate-input" type="password" placeholder="Enter passcode" autocomplete="current-password" required autofocus />
+                <button type="button" class="gate-toggle" id="gateEye">Show</button>
+              </div>
+              <div class="gate-row">
+                <label class="gate-check">
+                  <input id="gateRemember" type="checkbox" checked />
+                  <span>Remember on this device</span>
+                </label>
+              </div>
+              <button type="submit" class="gate-btn" id="gateSubmit">Unlock Dashboard</button>
+              <div class="gate-err" id="gateErr">${initialError}</div>
+            </form>
+            <div class="gate-foot">End-to-end AES-256-GCM encrypted · Auto-synced hourly</div>
+          </div>
+        </div>
+      `;
+
+      const form = document.getElementById("gateForm");
+      const input = document.getElementById("gateInput");
+      const eye = document.getElementById("gateEye");
+      const remember = document.getElementById("gateRemember");
+      const submitBtn = document.getElementById("gateSubmit");
+      const errEl = document.getElementById("gateErr");
+      const cardEl = document.getElementById("gateCard");
+
+      document.getElementById("gateThemeBtn").addEventListener("click", toggleTheme);
+      eye.addEventListener("click", () => {
+        const show = input.type === "password";
+        input.type = show ? "text" : "password";
+        eye.textContent = show ? "Hide" : "Show";
+        input.focus();
+      });
+
+      form.addEventListener("submit", async e => {
+        e.preventDefault();
+        const pw = input.value.trim();
+        if (!pw) return;
+        errEl.textContent = "";
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Decrypting...";
+        try {
+          const decrypted = await decryptPayload(ENC_PAYLOAD, pw);
+          if (remember.checked) {
+            localStorage.setItem(STORAGE_KEY, pw);
+            sessionStorage.removeItem(STORAGE_KEY);
+          } else {
+            sessionStorage.setItem(STORAGE_KEY, pw);
+            localStorage.removeItem(STORAGE_KEY);
+          }
+          openDashboard(decrypted);
+        } catch (err) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Unlock Dashboard";
+          errEl.textContent = err.message && err.message.includes("HTTPS")
+            ? err.message
+            : "Incorrect passcode. Please try again.";
+          cardEl.classList.remove("shake");
+          void cardEl.offsetWidth;
+          cardEl.classList.add("shake");
+          input.select();
+        }
+      });
+    }
+
+    async function init() {
+      try {
+        const res = await fetch("./data.enc.json?t=" + Date.now());
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        ENC_PAYLOAD = await res.json();
+
+        const saved = localStorage.getItem(STORAGE_KEY) || sessionStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          try {
+            const decrypted = await decryptPayload(ENC_PAYLOAD, saved);
+            openDashboard(decrypted);
+            return;
+          } catch (_) {
+            localStorage.removeItem(STORAGE_KEY);
+            sessionStorage.removeItem(STORAGE_KEY);
+          }
+        }
+        renderGate();
+      } catch (err) {
+        document.getElementById("app").innerHTML = `<div class="card">Failed to load encrypted dashboard data (${err.message}).</div>`;
+      }
+    }
+    init();
+  </script>
+</body>
+</html>
