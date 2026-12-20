@@ -400,6 +400,29 @@
     .biz-desc { font-size: 12.4px; color: var(--muted); line-height: 1.48; }
     .pos-svg { width: 100%; height: auto; display: block; max-height: 310px; }
 
+    /* Monthly Client Review & Closing Summary */
+    .monthly-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    @media (max-width: 1080px) { .monthly-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 600px) { .monthly-grid { grid-template-columns: 1fr; } }
+    .m-box {
+      background: var(--subtle); border: 1px solid var(--border); border-radius: 12px;
+      padding: 14px 16px; display: flex; flex-direction: column; gap: 6px;
+    }
+    .m-step { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--primary); }
+    .m-head { font-size: 13.5px; font-weight: 700; color: var(--fg); }
+    .m-text { font-size: 12.3px; color: var(--muted); line-height: 1.5; }
+    .cycle-strip {
+      margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;
+    }
+    @media (max-width: 820px) { .cycle-strip { grid-template-columns: 1fr; } }
+    .cycle-item {
+      padding: 11px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--card);
+      font-size: 12.2px;
+    }
+    .cycle-item.cur { border-color: var(--primary); background: var(--primary-soft); }
+    .cycle-mo { font-weight: 750; color: var(--fg); display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+
     footer {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
       font-size: 12px; color: var(--muted); padding: 10px 4px 2px; border-top: 1px solid var(--border);
@@ -622,6 +645,7 @@
           </section>
 
           <section class="grid-2" id="execDiagnosis"></section>
+          <section class="card" id="execMonthlySummary"></section>
         </div>
 
         <!-- TAB 2: STRATEGY, COMPETITOR GAP & ACTION PLAN -->
@@ -1599,6 +1623,75 @@
       });
     }
 
+    function renderMonthlySummary() {
+      const p = DATA.periods[currentPeriod];
+      const s = p.summary;
+      const b = DATA.baselines[currentPeriod];
+      const pA = (p.ads_pages || []).find(x => x.variant === "Page A");
+      const pB = (p.ads_pages || []).find(x => x.variant === "Page B");
+      const preparedBy = DATA.prepared_by || "Anson Tung";
+
+      let verdictPill = `<span class="pill pill-win">On Track · Improving</span>`;
+      let verdictCopy = `Generated <strong>${s.conversions.toFixed(1)} qualified leads</strong> at <strong>${fmtHKD(s.cpa, 2)} CPA</strong> from ${fmtHKD(s.cost, 0)} spend (${p.label}).`;
+      if (b && b.cpa > 0) {
+        const cpaPct = ((s.cpa - b.cpa) / b.cpa * 100);
+        const leadPct = b.conversions ? ((s.conversions - b.conversions) / b.conversions * 100) : 0;
+        const improved = cpaPct <= 0;
+        verdictPill = improved
+          ? `<span class="pill pill-win">Efficiency Improved (${cpaPct.toFixed(1)}% CPA)</span>`
+          : `<span class="pill" style="color:var(--warning);border-color:var(--warning);background:var(--warning-soft);">Transition Cycle (+${cpaPct.toFixed(1)}% CPA)</span>`;
+        verdictCopy = `<strong>${s.conversions.toFixed(1)} leads</strong> (${leadPct >= 0 ? "+" : ""}${leadPct.toFixed(1)}% ${DATA.compare_labels[currentPeriod]}) at <strong>${fmtHKD(s.cpa, 2)} CPA</strong> (${cpaPct >= 0 ? "+" : ""}${cpaPct.toFixed(1)}%). Spend stayed controlled at ${fmtHKD(s.cost, 0)}.`;
+      }
+
+      document.getElementById("execMonthlySummary").innerHTML = `
+        <div class="sec-head">
+          <div>
+            <h2>Monthly Client Review &amp; Executive Closing Summary</h2>
+            <p class="sub">Standard monthly management update: actions completed, performance verdict, root causes &amp; next-month plan · Prepared by ${preparedBy}</p>
+          </div>
+          ${verdictPill}
+        </div>
+        <div class="monthly-grid">
+          <div class="m-box">
+            <div class="m-step">1 · What We Did</div>
+            <div class="m-head">Structural &amp; Tracking Rebuild</div>
+            <div class="m-text">Split campaign into 4 intent Ad Groups (+19 Exact Match HK keywords), launched Price &amp; Callout assets, paused worst-CPA hours (05:00 &amp; 12:00 HKT), set <span class="mono">ONE_PER_CLICK</span>, and published GTM v17.</div>
+          </div>
+          <div class="m-box">
+            <div class="m-step">2 · Performance Verdict</div>
+            <div class="m-head">Current Results vs. Prior Cycle</div>
+            <div class="m-text">${verdictCopy} Tracking accuracy is now clean after removing 43% cross-page noise.</div>
+          </div>
+          <div class="m-box">
+            <div class="m-step">3 · Why It Happened</div>
+            <div class="m-head">Root Cause Behind the Numbers</div>
+            <div class="m-text">${pA && pB && pA.cpa && pB.cpa
+              ? `<strong>Page A excelled at ${fmtHKD(pA.cpa, 2)} CPA</strong> (70.2% engagement), while Page B (${fmtHKD(pB.cpa, 2)} CPA) absorbed ${(pB.cost / (pA.cost + pB.cost) * 100).toFixed(0)}% of spend and pulled blended CPA up.`
+              : `Performance reflects controlled CPC bidding (HK$3.00 cap) and higher-intent keyword filtering.`} Switching to strict lead counting also removes fake repeat-click inflation.</div>
+          </div>
+          <div class="m-box">
+            <div class="m-step">4 · Next Month Strategy</div>
+            <div class="m-head">How We Lift ROI Next Cycle</div>
+            <div class="m-text"><strong>Route 80%+ traffic to Page A</strong> (fastest path to ≤HK$55 CPA), scale 14-day winners from the 3 new Ad Groups, and launch our first HK port-in SEO page on <span class="mono">multi-byte.com</span> (DR 39) to capture free leads.</div>
+          </div>
+        </div>
+        <div class="cycle-strip">
+          <div class="cycle-item">
+            <div class="cycle-mo"><span>Nov 2026 Cycle</span><span class="pill">Completed</span></div>
+            <div style="color:var(--muted);">Baseline audit completed — identified Page A winning conversion rate, duplicate form triggers, and high-CPA broad keywords.</div>
+          </div>
+          <div class="cycle-item cur">
+            <div class="cycle-mo"><span>Dec 2026 Cycle</span><span class="pill" style="background:var(--primary);color:#fff;border-color:var(--primary);">Current Month</span></div>
+            <div style="color:var(--fg);">Rebuilt 4-group SEM architecture, cleaned GTM v17 + GA4 tracking, paused waste hours, and launched live encrypted executive portal.</div>
+          </div>
+          <div class="cycle-item">
+            <div class="cycle-mo"><span>Jan 2027 Cycle</span><span class="pill pill-win">Next Focus</span></div>
+            <div style="color:var(--muted);">Consolidate 80%+ clicks onto Page A (Target CPA ≤HK$55 · 150+ leads/mo), review 14-day keyword winners, and publish first HK SEO page.</div>
+          </div>
+        </div>
+      `;
+    }
+
     function renderExecDiagnosis() {
       const p = DATA.periods[currentPeriod];
       const s = p.summary;
@@ -2037,6 +2130,7 @@
       renderExecDonuts();
       renderExecBars();
       renderExecDiagnosis();
+      renderMonthlySummary();
       renderStrategyTab();
       renderSemKPIs();
       renderAdGroups();
