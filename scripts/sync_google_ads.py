@@ -25,16 +25,16 @@ LEGACY_PLAIN_PATH = REPO_ROOT / "docs" / "data.json"
 
 OPTIMIZATION_LOG = [
     {
-        "date": "2026-12-20",
-        "tag": "GTM v17",
-        "title": "GTM Tracking Cleanup (GTM-5N6XXG8)",
-        "detail": "Restricted form trigger to hkNumber- landing pages (eliminated 43% cross-page noise) & switched tag firing to Once per page.",
+        "date": "2026-12-21",
+        "tag": "GTM v18",
+        "title": "100% Backend-Verified Lead Tracking (#successMessage)",
+        "detail": "Replaced click trigger (which fired on invalid captcha & FAQ clicks) with a read-only #successMessage observer — fires form_submit_hk_number_hkd48_a_b ONLY after backend API returns code=0.",
     },
     {
         "date": "2026-12-20",
         "tag": "Ads Ops",
         "title": "Conversion Counting, Assets & Ad Schedule",
-        "detail": "Set form conversion counting to ONE_PER_CLICK, launched HKD Price Asset + 6 Callouts, and paused worst-CPA hours (05:00 & 12:00 HKT).",
+        "detail": "Set form conversion counting to ONE_PER_CLICK, launched HKD Price Asset + 6 Callouts, restricted GTM to hkNumber- pages (removing 43% cross-page noise), and paused worst-CPA hours (05:00 & 12:00 HKT).",
     },
     {
         "date": "2026-12-19",
