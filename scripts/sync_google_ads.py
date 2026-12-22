@@ -25,6 +25,12 @@ LEGACY_PLAIN_PATH = REPO_ROOT / "docs" / "data.json"
 
 OPTIMIZATION_LOG = [
     {
+        "date": "2026-12-22",
+        "tag": "Waste Control",
+        "title": "Shared Negative List Hygiene (eSIM & Dual-Number Blocked)",
+        "detail": "Verified & added Phrase negatives (\"esim\", \"e-sim\", \"一卡兩號\", \"一咭兩地\") to Shared Negative List 2026_6_1 to eliminate non-target search clicks and protect HK$48 physical SIM budget.",
+    },
+    {
         "date": "2026-12-21",
         "tag": "GTM v18",
         "title": "100% Backend-Verified Lead Tracking (#successMessage)",
