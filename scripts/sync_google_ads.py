@@ -198,7 +198,7 @@ def fetch_ga4_period(ga4_headers, d1, d2):
         for r in form_page_rows
     }
 
-    pages = []
+    by_var = {}
     for r in page_rows:
         path = r["dimensionValues"][0]["value"]
         if "hkNumber-A" not in path and "hkNumber-B" not in path:
@@ -206,25 +206,51 @@ def fetch_ga4_period(ga4_headers, d1, d2):
         sess = int(r["metricValues"][0]["value"])
         users = int(r["metricValues"][1]["value"])
         eng_sess = int(r["metricValues"][2]["value"])
-        eng_rate = round(float(r["metricValues"][3]["value"]) * 100.0, 1)
-        avg_dur = round(float(r["metricValues"][4]["value"]), 1)
+        avg_dur = float(r["metricValues"][4]["value"])
         f = form_by_path.get(path, {"events": 0, "users": 0})
         variant = "Page A" if "hkNumber-A" in path else "Page B"
-        pages.append(
+        agg = by_var.setdefault(
+            variant,
             {
                 "variant": variant,
                 "path": path,
+                "_top_sess": -1,
+                "sessions": 0,
+                "users": 0,
+                "engaged_sessions": 0,
+                "_dur_weighted": 0.0,
+                "form_events": 0,
+                "form_users": 0,
+            },
+        )
+        if sess > agg["_top_sess"]:
+            agg["path"] = path
+            agg["_top_sess"] = sess
+        agg["sessions"] += sess
+        agg["users"] += users
+        agg["engaged_sessions"] += eng_sess
+        agg["_dur_weighted"] += avg_dur * sess
+        agg["form_events"] += f["events"]
+        agg["form_users"] += f["users"]
+
+    pages = []
+    for variant in sorted(by_var):
+        agg = by_var[variant]
+        sess = agg["sessions"]
+        pages.append(
+            {
+                "variant": variant,
+                "path": agg["path"],
                 "sessions": sess,
-                "users": users,
-                "engaged_sessions": eng_sess,
-                "engagement_rate": eng_rate,
-                "avg_duration": avg_dur,
-                "form_events": f["events"],
-                "form_users": f["users"],
-                "unique_cvr": round(f["users"] / sess * 100.0, 2) if sess else 0.0,
+                "users": agg["users"],
+                "engaged_sessions": agg["engaged_sessions"],
+                "engagement_rate": round(agg["engaged_sessions"] / sess * 100.0, 1) if sess else 0.0,
+                "avg_duration": round(agg["_dur_weighted"] / sess, 1) if sess else 0.0,
+                "form_events": agg["form_events"],
+                "form_users": agg["form_users"],
+                "unique_cvr": round(agg["form_users"] / sess * 100.0, 2) if sess else 0.0,
             }
         )
-    pages.sort(key=lambda x: x["variant"])
 
     # 3. All-channel attribution on hkNumber- landing pages
     ch_rows = run_ga4_report(
