@@ -310,9 +310,9 @@
   <!-- Lock Screen -->
   <div id="lock-screen">
     <div class="lock-card">
-      <div class="lock-badge">Encrypted Client Portal · Ahrefs HK Live</div>
+      <div class="lock-badge">Encrypted Client Portal · HK Search Intelligence</div>
       <h1>MB 博元訊息 SEO 競爭對手分析系統</h1>
-      <p>請輸入專屬密碼以解密 Ahrefs 香港實時排名、競爭對手流量及 18 大關鍵字追蹤數據。</p>
+      <p>請輸入專屬密碼以解密香港 Google 搜尋實時排名、競爭對手流量及 18 大關鍵字追蹤數據。</p>
       <input type="password" id="pw-input" name="mb_client_portal_code" class="lock-input" placeholder="輸入 4 位密碼 (mb48)" autocomplete="new-password" readonly onfocus="this.removeAttribute('readonly');" />
       <button id="pw-btn" class="lock-btn">解鎖 SEO 實時報表</button>
       <div id="pw-err" class="lock-err"></div>
@@ -328,7 +328,7 @@
           <h1 class="brand-title">HK$48 Mobile Plan — Live SEO & Competitor Intelligence</h1>
           <div class="brand-meta">
             <span class="pill pill-brand">Prepared by Anson Tung</span>
-            <span class="pill pill-blue">Data Source: Ahrefs HK Live Database</span>
+            <span class="pill pill-blue">Data Source: Independent HK Search Intelligence</span>
             <span id="meta-updated">Updated: 2026-12-30</span>
           </div>
         </div>
@@ -343,7 +343,7 @@
 
     <div class="scope-banner">
       <div>
-        <strong>數據來源與服務範圍說明：</strong>所有競爭對手排名、搜尋量及網站權重（DR）均由全球主流 SEO 數據庫 <strong>Ahrefs</strong> 實時擷取（香港 Google 市場），並對照 MB 真實 Google Ads 轉化數據篩選（100% 實體香港 SIM 卡及攜號轉台，剔除 eSIM 及旅遊卡）。
+        <strong>數據來源與服務範圍說明：</strong>所有競爭對手排名、搜尋量及網站權重（DR）均由<strong>國際權威第三方搜尋數據庫</strong>實時擷取（香港 Google 市場），並對照 MB 真實 Google Ads 轉化數據篩選（100% 實體香港 SIM 卡及攜號轉台，剔除 eSIM 及旅遊卡）。
       </div>
       <span class="pill pill-amber">Optional Add-On · 獨立於現有 SEM 服務</span>
     </div>
@@ -364,7 +364,7 @@
           <div class="card-head">
             <div>
               <h3 class="card-title">香港免費自然流量佔有率（Share of Voice 圓形圖）</h3>
-              <div class="card-sub">Ahrefs HK 實測五大域名每月免費搜尋點擊分佈（共 14,962 次/月）</div>
+              <div class="card-sub">實測五大域名每月免費自然搜尋點擊分佈（共 14,962 次/月）</div>
             </div>
             <span class="pill pill-red">MB 現佔 0.3%</span>
           </div>
@@ -421,8 +421,8 @@
       <div class="card">
         <div class="card-head">
           <div>
-            <h3 class="card-title">五大香港電訊域名完整對照表（Ahrefs 2026-12-30 實時數據）</h3>
-            <div class="card-sub">所有等值廣告費按 Ahrefs 估算點擊價值 × 7.8 換算為港幣</div>
+            <h3 class="card-title">五大香港電訊域名完整對照表（2026-12-30 實時數據）</h3>
+            <div class="card-sub">所有等值廣告費按搜尋點擊估算價值 × 7.8 換算為港幣</div>
           </div>
         </div>
         <div class="tbl-wrap">
@@ -502,7 +502,7 @@
       <div class="card">
         <div class="card-head">
           <div>
-            <h3 class="card-title">Ahrefs 香港競爭對手實時關鍵字排名庫（共 264 個真實排名詞）</h3>
+            <h3 class="card-title">香港競爭對手實時關鍵字排名庫（共 264 個真實排名詞）</h3>
             <div class="card-sub">直接檢視 Club SIM、Birdie 自由鳥、ValueGB 及 MB 現時在 Google HK 嘅真實自然排名、預估月流量、難度及 CPC</div>
           </div>
           <span class="pill pill-blue" id="exp-count">顯示 264 個關鍵字</span>
@@ -719,7 +719,7 @@ function renderAll() {
     const src = DATA.meta.logo_b64.startsWith("data:") ? DATA.meta.logo_b64 : ("data:image/png;base64," + DATA.meta.logo_b64);
     document.getElementById("client-logo").src = src;
   }
-  document.getElementById("meta-updated").textContent = "Ahrefs Updated: " + DATA.meta.updated_at;
+  document.getElementById("meta-updated").textContent = "Updated: " + DATA.meta.updated_at;
   renderKPIs();
   renderDomainsTable();
   renderT18Table();
@@ -988,7 +988,7 @@ function renderCharts() {
         }
       },
       scales: {
-        x: { title: { display: true, text: "Ahrefs Domain Rating (DR 權重)", color: muted }, min: 29, max: 50, ticks: { color: muted }, grid: { color: gridC } },
+        x: { title: { display: true, text: "Domain Rating (DR 網站權重)", color: muted }, min: 29, max: 50, ticks: { color: muted }, grid: { color: gridC } },
         y: { title: { display: true, text: "每月香港免費自然流量", color: muted }, min: -400, max: 9200, ticks: { color: muted }, grid: { color: gridC } }
       }
     }
@@ -1080,7 +1080,7 @@ function renderDomainBar(fg, muted, gridC) {
     org_traffic: "每月免費自然流量（訪問）",
     org_value_hkd: "等值 Google Ads 廣告費 (HK$ / 月)",
     org_keywords: "Google HK 排名關鍵字總數",
-    dr: "Ahrefs 網站權重 (Domain Rating)",
+    dr: "網站權重 (Domain Rating · DR)",
   };
   CHARTS.domBar = new Chart(document.getElementById("chart-dom-bar"), {
     type: "bar",
