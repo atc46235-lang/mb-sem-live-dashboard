@@ -716,7 +716,8 @@ function cssVar(name) {
 
 function renderAll() {
   if (DATA.meta.logo_b64) {
-    document.getElementById("client-logo").src = "data:image/png;base64," + DATA.meta.logo_b64;
+    const src = DATA.meta.logo_b64.startsWith("data:") ? DATA.meta.logo_b64 : ("data:image/png;base64," + DATA.meta.logo_b64);
+    document.getElementById("client-logo").src = src;
   }
   document.getElementById("meta-updated").textContent = "Ahrefs Updated: " + DATA.meta.updated_at;
   renderKPIs();
@@ -1056,9 +1057,9 @@ function renderCharts() {
     data: {
       labels: r.labels,
       datasets: [
-        { type: "bar", label: "付費 SEM 查詢（維持同預算）", data: r.sem_leads, backgroundColor: "#2563eb", stack: "leads", yAxisID: "y", borderRadius: 4 },
-        { type: "bar", label: "新增免費 SEO 自然查詢", data: r.seo_leads, backgroundColor: "#15803d", stack: "leads", yAxisID: "y", borderRadius: 4 },
-        { type: "line", label: "整體平均獲客成本 Blended CPA (HK$)", data: r.blended_cpa, borderColor: "#8b0e7b", backgroundColor: "#8b0e7b", borderWidth: 3.5, pointRadius: 6, tension: 0.3, yAxisID: "y1" },
+        { type: "bar", label: "付費 SEM 查詢（維持同預算）", data: r.sem_leads, backgroundColor: "#2563eb", stack: "leads", yAxisID: "y", borderRadius: 4, order: 2 },
+        { type: "bar", label: "新增免費 SEO 自然查詢", data: r.seo_leads, backgroundColor: "#15803d", stack: "leads", yAxisID: "y", borderRadius: 4, order: 2 },
+        { type: "line", label: "整體平均獲客成本 Blended CPA (HK$)", data: r.blended_cpa, borderColor: "#8b0e7b", backgroundColor: "#8b0e7b", borderWidth: 3.5, pointRadius: 6, tension: 0.3, yAxisID: "y1", order: 1 },
       ]
     },
     options: {
